@@ -1,0 +1,13 @@
+Section 3: blocks (1, 1, 1), index 3, all edge weights normalized.
+Section 3: blocks (3,), index 9, all edge weights normalized.
+Section 3: blocks (1, 2), index 5, all edge weights normalized.
+Theorem 7.3: S3 x Z2, both identities, covariance, fixed part and trace passed.
+Reversing the order of the twist and the regular unitary fails the product test.
+Lemma 8.4: l = 2, k = 1, rank R = 0 of 3.
+Lemma 8.4: l = 2, k = 2, rank R = 0 of 5.
+Lemma 8.4: l = 3, k = 1, rank R = 8 of 8.
+Lemma 8.4: l = 3, k = 2, rank R = 55 of 55.
+Lemma 8.4: l = 4, k = 1, rank R = 15 of 15.
+Theorem 9.5: both systems agree to degree 20 for n = 5,...,32.
+The rooted D_infinity counts give h_3 = -1.
+Section 12: 10000 cocycle identities and 1000 alternating determinants passed.

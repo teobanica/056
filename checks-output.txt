@@ -1,0 +1,27 @@
+Part 1. Proposition 4.5
+  s=3: rows fixed by the stabilizer: 14, dim Hom(u^3,u): 14, strict: False
+  s=4: rows fixed by the stabilizer: 15, dim Hom(u^3,u): 14, strict: True
+  s=5: rows fixed by the stabilizer: 15, dim Hom(u^3,u): 14, strict: True
+  s=6: rows fixed by the stabilizer: 15, dim Hom(u^3,u): 14, strict: True
+  s=7: rows fixed by the stabilizer: 15, dim Hom(u^3,u): 14, strict: True
+Part 2. Proposition 7.6
+  P(S_d^+) * P(S_e^+): [1, 3, 12, 55, 273, 1428]  Fuss-Catalan: [1, 3, 12, 55, 273, 1428]
+  P(S_d)   * P(S_e)  : [1, 3, 12, 57, 303, 1744]  (d, e >= 6)
+  first excess formula on 40 random inputs: True
+Part 3. Proposition 9.1 and Theorem 9.4
+  f_kj = [v^k : v_j] from the fusion rules: True
+  f_kj/c_k = (2j+1) prod (k-l)/(k+2+l): True
+  half-line, root at the end: a_k = [1, 1, 2, 5, 14, 42, 132], m_j = [1, 0, 0, 0, 0, 0, 0, 0], m_l - m_(l-1) for l >= 2: [0, 0, 0, 0, 0, 0]
+  line: a_k = [1, 2, 6, 20, 70, 252, 924], m_j = [1, 1, 1, 1, 1, 1, 1, 1], m_l - m_(l-1) for l >= 2: [0, 0, 0, 0, 0, 0]
+  D_infinity, root at a leaf: a_k = [1, 1, 3, 10, 35, 126, 462], m_j = [1, 0, 1, 0, 1, 0, 1, 0], m_l - m_(l-1) for l >= 2: [1, -1, 1, -1, 1, -1]
+Part 4. Lemma 8.3: dim W_m / rank of the words, for m = 1, 2, ...
+  l=2: 2/2 3/3 4/4 5/5 6/6 7/7 8/8 9/9  fusion rule: [2, 3, 4, 5, 6, 7, 8, 9]  ok: True
+  l=3: 3/3 8/8 21/21 55/55 144/144 377/377 987/987 2584/-  fusion rule: [3, 8, 21, 55, 144, 377, 987, 2584]  ok: True
+  l=4: 4/4 15/15 56/56 209/209 780/780 2911/2911  fusion rule: [4, 15, 56, 209, 780, 2911]  ok: True
+  l=5: 5/5 24/24 115/115 551/551 2640/2640  fusion rule: [5, 24, 115, 551, 2640]  ok: True
+Part 5. Lemma 8.4: ranks of R and S on W_2k
+  l=2, k=1: dim W_2k = 3, rank R = 0, rank S = 3, injective: False
+  l=2, k=2: dim W_2k = 5, rank R = 0, rank S = 5, injective: False
+  l=3, k=1: dim W_2k = 8, rank R = 8, rank S = 8, injective: True
+  l=3, k=2: dim W_2k = 55, rank R = 55, rank S = 55, injective: True
+  l=4, k=1: dim W_2k = 15, rank R = 15, rank S = 15, injective: True

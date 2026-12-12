@@ -1,0 +1,2109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{A new theory of fixed point subfactors}
+\author{Astra 6.3 and Banica 2.1}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the planar algebra of a fixed point subfactor using the relative commutant of the fixed points, with its actions of the quantum group and its dual. For commuting inclusions we give formulas on the loops of the bipartite graph. For an action on a finite dimensional algebra we characterize the subfactors obtained by the construction, and determine when their planar algebras embed in the graph planar algebra. We discuss free wreath products, quantum permutations and projective quantum groups. Every subfactor of index $l^2$ comes from the action of $PO_l^+=PU_l^+$ on $M_l(\mathbb C)$. At every composite index greater than 4 we obtain irreducible subfactors of the hyperfinite factor with a continuum of principal graph norms.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $G$ be a compact group acting on an inclusion of finite dimensional algebras $D_0\subset D_1$, and on a factor $P$. The construction of Wassermann \cite{was} produces the inclusion
+\[
+ (D_0\otimes P)^G\subset(D_1\otimes P)^G.
+\]
+For a minimal action on $P$ and suitable finite dimensional data, we obtain a subfactor whose standard invariant is independent of $P$.
+
+We use the compact quantum groups of Woronowicz \cite{wo1,wo2}. All our quantum groups are Kac. We refer to the book of Enock and Schwartz \cite{es} and to \cite{book} for the general theory. The construction uses actions on opposite sides, as explained in \cite{fixed}. Writing $\beta$ for the right action on a finite dimensional algebra $D$ and $\alpha$ for the left action on $P$, we use the notation
+\[
+ D\mathbin{\Box}_G P=\{z\in D\otimes P\mid(\beta\otimes id)z=(id\otimes\alpha)z\}.
+\]
+In the commuting case $[D_0,D_1]=0$ the minimal construction gives the fixed points of the graph planar algebra, as in \cite{fps}.
+
+What happens when the minimality assumption is dropped? We keep the existence of unitary eigenmatrices, a property called semiduality in \cite{fixed}. The result of \cite{integer} shows that all subfactors of integer index can be obtained in this way. In particular we need to understand which parts of the construction depend on the action on $P$.
+
+Throughout the paper $\alpha$ preserves a faithful normal trace on $P$ and $M=P^G$ is a ${\rm II_1}$-factor. Put $C=M'\cap P$. Besides the restriction of $\alpha$ to $C$ we have an action of the dual. For a representation $v$ and a unitary eigenmatrix $V$, so that $(id\otimes\alpha)V=v_{12}V_{13}$, this is given by
+\[
+ (v_{ij}\triangleright c)_{ij}=V(1\otimes c)V^*.
+\]
+The right hand side is independent of the choice of $V$.
+
+\begin{introthm}
+Let $G$ act on a finite dimensional Markov inclusion $D_0\subset D_1$ and semidually on $P$. Put $X_j=D_j\mathbin{\Box}_G P$ for the finite dimensional Jones tower. Then $X_i'\cap X_j$ consists of the elements $\sum b\otimes c\in D_j\mathbin{\Box}_G C$ satisfying
+\[
+ \sum ba\otimes c=\sum a_{(0)}b\otimes(a_{(1)}\triangleright c)
+\]
+for all $a\in D_i$, where $\beta(a)=\sum a_{(0)}\otimes a_{(1)}$. This tests factoriality at both ends. For factorial endpoints the same data give the full planar algebra of $X_0\subset X_1$.
+\end{introthm}
+
+We give the formulas for rectangular boxes, their tensor products and the change of algebra at a join. The category involved occurs in the duality theorem of Neshveyev and Yamashita \cite{ny}. For nonextremal inclusions we use the rigid planar algebra with both closures.
+
+In the commuting case $D_0=\mathbb C^s$ the construction simplifies. Write $p_i$ for the minimal projections of $D_0$ and $u$ for the magic unitary of its action. The projections $p_i$ remain central up the whole tower. Evaluation at $i$ embeds $X_0$ into $P$ when $X_0$ is a factor. Denote the image by $P_i$.
+
+\begin{introthm}
+Under the assumptions of Theorem A, with factorial endpoints and $[D_0,D_1]=0$, put $C_i=P_i'\cap P$. Then $C_i=u_{ii}\triangleright C$ and
+\[
+ X_0'\cap X_k=(D_k\mathbin{\Box}_G C)\cap
+ \bigoplus_{i=1}^s(p_iD_k\otimes C_i).
+\]
+Evaluation at any single vertex $i$ identifies this box algebra with the range of an explicit trace preserving conditional expectation on $p_iD_k\otimes C_i$.
+\end{introthm}
+
+For a classical group the expectation is averaging over the stabilizer. For a quantum group the distinction between averaging at a vertex and averaging over its stabilizer matters already on $P$. We give an example and describe the passage from one vertex to another.
+
+For a general inclusion put $A=D_0$ and let $Y=D_1$ as an equivariant $A$-bimodule. In the tensor category generated by $Y$ over $A$ write $f_k(x)$ for the multiplicity of a simple object $x$ in $Y^{\otimes_A k}$. The unit is $A$. Put $d_x=\dim_{\mathbb C}x/\dim_{\mathbb C}A$ and $n=d_Y$.
+
+\begin{introthm}
+For an equivariant Markov inclusion and a semidual action with factorial endpoints, put $m_A(x)=\dim Hom_{X_0-X_0}(L^2(X_0),x\mathbin{\Box}_G P)$, using Hilbert space completions. The positive box dimensions are
+\[
+ a_k=\dim(X_0'\cap X_k)=\sum_x f_k(x)m_A(x),\qquad 0\leq m_A(x)\leq d_x.
+\]
+The minimal planar algebra embeds canonically, with dimensions $b_k=f_k(A)$. Equality holds precisely when $m_A(x)=0$ for every simple $x\ne A$ in this category. For a strict inclusion we have $\liminf_k a_k/b_k>1$. If $\lim_k b_k^{1/k}=n$, then
+\[
+ \lim_{k\to\infty}\frac{a_k}{b_k}=\sum_x d_xm_A(x)
+\]
+with infinity allowed.
+\end{introthm}
+
+Let us come back to the case $D_0=\mathbb C$, $D_1=D$. We have the graph $\Gamma(D)$ of the inclusion, its planar algebra $\mathcal P^\Gamma$ in the sense of Jones \cite{graph}, and the fixed point planar algebra $\mathcal P(G)$ of \cite{coaction}. By the reconstruction theorem of Tarrago and Wahl \cite{tw}, a subfactor planar subalgebra of $\mathcal P^\Gamma$ determines a quantum group acting on $D$. We will use their special tangles in the opposite direction too, starting from a copy of $\mathcal P(G)$ inside the planar algebra of a given subfactor.
+
+\begin{introthm}
+Let $G$ act faithfully on $D$, preserving the canonical trace, with $Z(D)\cap D^G=\mathbb C$. For a subfactor $M\subset B$ of index $\dim D$, the tracial semidual realizations
+\[
+ M=P^G,\qquad B=D\mathbin{\Box}_G P
+\]
+up to isomorphism over the given inclusion correspond to planar embeddings of $\mathcal P(G)$ into $\mathcal P(M\subset B)$. For such a realization the following are equivalent.
+\begin{enumerate}
+\item There is a planar embedding $\mathcal P(M\subset B)\to\mathcal P^\Gamma$ whose restriction to $\mathcal P(G)$ is the given inclusion in the graph.
+\item The polynomial part of $C$ admits a $*$-character invariant under the dual action.
+\item The action on $P$ is induced from a minimal action of a quantum subgroup of $G$.
+\end{enumerate}
+In particular the criterion involves both actions on $C$.
+\end{introthm}
+
+We apply this to the free wreath products of Tarrago and Wahl, and use their Boolean decomposition to compute the first degree where extra boxes occur. We discuss as well the problem of prescribing the fixed point factor, continuing \cite{hyper}.
+
+For the quantum automorphism group $G$ of $D$ the scalar planar algebra is Temperley--Lieb. The embedding in Theorem D is then automatic. For the 2 examples of Wang \cite{free,wang} at a square index $l^2$ the groups are $S_{l^2}^+$ and $PO_l^+=PU_l^+$.
+
+\begin{introthm}
+Let $N=\dim D\geq4$ and $G=Aut^+(D)$ for the canonical trace. Every subfactor of index $N$ has a unique tracial semidual realization over its given inclusion. For
+\[
+ (G,D)=(S_N^+,\mathbb C^N)\quad\text{or}\quad (PO_l^+,M_l(\mathbb C))\ \ (l^2=N)
+\]
+the algebra $P$ is a factor when $N>4$. The standard invariant determines $C$ with both actions, and conversely. For the multiplicities $m_j$ in $C$ of the successive irreducibles, starting at $j=0$, the principal graph satisfies
+\[
+ \|\mathcal G\|^2=2+s+s^{-1},\qquad s=\max\{1,\limsup_j m_j^{1/j}\}.
+\]
+Minimality, finite dimensionality of $C$ and boundedness of the positive box dimensions divided by the corresponding Catalan numbers are equivalent.
+\end{introthm}
+
+The permutation case of the realization result is \cite{integer}. For the matrix case it is important to use the projective group. Lifting the action to the free orthogonal or unitary group is an extra requirement, already imposing a condition on the upper factor.
+
+\begin{introthm}
+For $N=hl>4$ with $h,l\geq2$, there are semidual actions of $S_N^+$ on factors with fixed points the hyperfinite factor $R$, giving irreducible infinite depth subfactors of $R$ with strictly increasing principal graph norms
+\[
+ \gamma_t,\qquad 0\leq t\leq1,\qquad
+ \gamma_0=\sqrt{h-1}+\sqrt{l-1},\qquad\gamma_1=\sqrt N.
+\]
+When $N$ is a square, say $N=l^2$, the same subfactors have semidual realizations on factors for $PO_l^+$ acting on $M_l(\mathbb C)$.
+\end{introthm}
+
+These examples use the construction of Bisch and Haagerup \cite{bh}. We also give a continuum of subfactors of index 16 with the same box dimensions and pairwise nonisomorphic planar algebras, using the obstruction studied by Bisch, Das and Ghosh \cite{diag}. Exactly one of these planar algebras embeds in the graph planar algebra of $\mathbb C\subset M_4(\mathbb C)$.
+
+The paper is organized as follows. In Sections 1--3 we compute the tower and the planar operations. In Sections 4--6 we discuss commuting inclusions, equivariant bimodules and the growth of the box spaces. Section 7 deals with reconstruction and existence. In Sections 8--9 we study the Temperley--Lieb case, and in Sections 10--12 we give examples coming from discrete groups. The folder \texttt{code} contains computations illustrating the formulas.
+
+\medskip
+
+{\em Acknowledgements}. We would like to thank Claude for a very useful referee report.
+
+\section{Semidual actions and eigenmatrices}
+
+The spectral spaces in the construction go back to the work of Wassermann \cite{was2,was1} on ergodic actions and full multiplicity. The simplest example comes from a compact group acting on itself. Evaluation at the identity identifies an equivariant function on the group with its value there. For a general action the role of the matrix of coordinate functions is played by a unitary eigenmatrix.
+
+We consider compact quantum groups with countably many irreducibles, and finite von Neumann algebras with separable predual and faithful normal tracial states. Actions are normal, injective and trace preserving. We write $h$ for the Haar trace. A left action $\alpha$ on $P$ has values in $L^\infty(G)\,\overline\otimes\,P$, and our finite dimensional algebras carry right actions $\beta$. We use
+\[
+ D\mathbin{\Box}_G P=\{z\in D\otimes P\mid(\beta\otimes id)z=(id\otimes\alpha)z\}.
+\]
+This is the equalizer convention of \cite{integer}. In particular the multiplication on this space is the usual multiplication in $D\otimes P$.
+
+\begin{defn}
+An action $\alpha$ is called semidual when for every finite dimensional unitary representation $v$ on $H_v$ there is a unitary $V\in B(H_v)\otimes P$ satisfying
+\[
+ (id\otimes\alpha)V=v_{12}V_{13}.
+\]
+It is called minimal when it is faithful and $(P^G)'\cap P=\mathbb C$.
+\end{defn}
+
+Faithfulness here means that the coefficients of the action generate the quantum group algebra in the weak topology. Semiduality implies faithfulness, by multiplying the eigenmatrix identity by $V_{13}^*$. Minimality on a ${\rm II_1}$-factor implies semiduality by \cite{fixed}. We assume throughout that $M=P^G$ is a ${\rm II_1}$-factor. We allow a center for $P$.
+
+For a representation $v$ put
+\[
+ F(v)=\{x\in H_v\otimes P\mid \alpha(x_i)=\textstyle\sum_j v_{ij}\otimes x_j\}.
+\]
+We use scalar products linear at left, so that $\langle x,y\rangle=\tau(y^*x)$ on a tracial algebra. The right module scalar product on columns is $\langle x,y\rangle_M=\sum_i y_i^*x_i$. It belongs to $M$ by unitarity.
+
+\begin{prop}\label{spectral}
+For a semidual action, $F(v)$ is a free right $M$-module of rank $\dim v$, with the columns of $V$ as orthonormal basis. The maps
+\[
+ F(v)\otimes_M F(w)\longrightarrow F(v\otimes w),\qquad
+ x\otimes y\to(x_i y_j)_{ij}
+\]
+are unitary bimodule maps, associative and natural in both variables.
+\end{prop}
+\begin{proof}
+For $x\in F(v)$ the entries of $V^*x$ are fixed. Thus $x=V(V^*x)$ gives the basis formula. On tensor products the ordered product $V_{13}W_{23}$ is a unitary eigenmatrix, whose columns are exactly the indicated products of basis vectors. Naturality follows by acting with scalar matrices on the row indices, and associativity follows from that of $P$.
+\end{proof}
+
+We use the same letter $F$ for the functor on Hilbert space completions, with tensor product given by relative tensor product. In formulas it suffices to work on the bounded vectors. The left action of $M$ on a column is coordinatewise multiplication. In the basis given by $V$ it becomes
+\[
+ \lambda_v(x)=V^*(1\otimes x)V\in B(H_v)\otimes M.
+\]
+The representation $\bar v=(v_{ij}^*)$ is unitary since the antipode is involutive. Taking entrywise adjoints sends $F(v)$ onto $F(\bar v)$ and exchanges the module sides. In particular these bimodules are finite on both sides.
+
+\begin{prop}\label{algebra}
+Let $D$ have its canonical trace, namely the normalized trace of the left regular representation, and let $v$ be its unitary representation on $L^2(D)$. Then $X=D\mathbin{\Box}_G P$ as an $M$-bimodule is $F(v)$, with multiplication and unit obtained by applying $F$ to those of $D$. We have
+\[
+ E_M=(\tau_D\otimes id)|_X,\qquad
+ \sum_a b_a b_a^*=(\dim D)1
+\]
+for any right orthonormal basis $(b_a)$ of $X$ over $M$.
+\end{prop}
+\begin{proof}
+Expand in an orthonormal basis $(d_i)$ of $D$. The equalizer condition becomes the column condition and $E_M(y^*x)=\sum_i y_i^*x_i$. Multiplication is the composite of the product in Proposition \ref{spectral} with the multiplication matrix of $D$. For $b_a=\sum_i d_i\otimes V_{ia}$ we obtain
+\[
+ \sum_a b_a b_a^*=\sum_{i,j}d_i d_j^*\otimes(VV^*)_{ij}
+ =\sum_i d_i d_i^*\otimes1.
+\]
+On a summand of size $n$ the normalized matrix units for this scalar product are $\sqrt{\dim D/n}\,e_{ij}$. This gives the formula, which is unchanged by a unitary change of basis over $M$.
+\end{proof}
+
+In particular $X$ has finite index over $M$ in the sense of the basis formula of Pimsner and Popa \cite{pp}. When $X$ is a factor its Jones index over $M$ is $\dim D$.
+
+The first thing that changes when dropping minimality is that $C=M'\cap P$ can be large. The action restricts to $C$, since $M$ is fixed, and $C^G=Z(M)=\mathbb C$. We denote by $\mathcal C$ the algebraic sum of its spectral subspaces. This is a weakly dense $*$-subalgebra, with trace determined by Haar averaging.
+
+\begin{prop}\label{transport}
+For every $v$ we have a unital normal $*$-homomorphism
+\[
+ \rho_v:C\longrightarrow B(H_v)\otimes C,\qquad
+ \rho_v(c)=V(1\otimes c)V^*
+\]
+independent of $V$. Its entries $v_{ij}\triangleright c$ define an action of the Hopf $*$-algebra $Pol(G)$ on $C$. For $x\in F(v)$ we have
+\[
+ x_i c=\sum_j(v_{ij}\triangleright c)x_j
+\]
+for every $i$ and every $c\in C$.
+\end{prop}
+\begin{proof}
+The entries of $\lambda_v(a)$ belong to $M$ for $a\in M$, hence commute with $c$. Conjugating back gives the range assertion. Any 2 eigenmatrices differ on the right by a unitary over $M$, giving independence. The last identity follows by writing $x=Vb$ with $b$ over $M$.
+
+For an intertwiner $T:v\to w$ the matrix $W^*(T\otimes1)V$ is over $M$. This gives naturality of $\rho$ and shows that its entries respect all the linear relations between matrix coefficients, by decomposition into irreducibles. Using $V_{13}W_{23}$ gives
+\[
+ (v_{ij}w_{kl})\triangleright c=v_{ij}\triangleright(w_{kl}\triangleright c).
+\]
+The unit acts identically. Multiplicativity and preservation of adjoints by $\rho_v$ give the module algebra rule and $(a\triangleright c)^*=S(a)^*\triangleright c^*$, with $S$ the antipode.
+\end{proof}
+
+For a polynomial element $x$ write $\alpha(x)=\sum x_{(-1)}\otimes x_{(0)}$. The exchange formula becomes $xc=\sum(x_{(-1)}\triangleright c)x_{(0)}$. Applying $\alpha$ to the formula for $\rho_v$ gives
+\[
+ \alpha(a\triangleright c)=
+ \sum a_{(1)}c_{(-1)}S(a_{(3)})\otimes(a_{(2)}\triangleright c_{(0)})
+\]
+for $a\in Pol(G)$ and $c\in\mathcal C$. In particular the dual action preserves $\mathcal C$. This identity and the exchange formula for $x\in\mathcal C$ are the Yetter--Drinfeld and braided commutativity identities in our convention. See Brugui\`eres and Natale \cite{brn} for the algebraic background and Neshveyev and Yamashita \cite{ny} for the categorical duality. We will use the 2 actions separately.
+
+\begin{prop}\label{cen}
+The center of $P$ consists of the elements $c\in C$ for which
+\[
+ \rho_v(c)=1\otimes c
+\]
+for every $v$. It suffices to check this on a generating family of representations and their conjugates.
+\end{prop}
+\begin{proof}
+A central element satisfies the equations. Conversely the equations say that $c$ commutes with the entries of the eigenmatrices. These entries and $M$ generate $P$ by the basis formula and spectral density. The last assertion follows from naturality and the tensor product rule.
+\end{proof}
+
+Thus the same relative commutant which will give the extra boxes in the planar algebra gives a test for factoriality of the algebra carrying the action.
+
+\begin{prop}\label{multiplicity}
+For an irreducible $v$ let $m(v)$ be its multiplicity in $C$. Then
+\[
+ m(v)=\dim\{x\in F(v)\mid ax=xa\ \forall a\in M\}
+ =\dim\{b\in M^{\dim v}\mid\lambda_v(a)b=ba\ \forall a\in M\}.
+\]
+In particular $m(1)=1$ and $0\leq m(v)\leq\dim v$.
+\end{prop}
+\begin{proof}
+The first space consists of the spectral columns with entries in $C$. Taking $b=V^*x$ gives the second space. Here $b^*b'$ is scalar for any 2 such columns. An orthonormal family gives mutually orthogonal projections $bb^*$ of unnormalized matrix trace 1 after applying $\tau_M$. Their number is at most $\dim v$.
+\end{proof}
+
+For instance the action on $P=M\,\overline\otimes\,L^\infty(G)$ given by the coproduct on the second factor has $m(v)=\dim v$ for every $v$. This action is semidual, with $V=v$ on the second factor. For this example $D\mathbin{\Box}_G P$ is $D\otimes M$ by the coaction of $D$. Indeed the equalizer is spectral on the group leg and we can apply the algebraic counit there. Thus factoriality of the endpoints is a genuine issue.
+
+\section{The tower and relative commutants}
+
+We recall the particular Markov condition which is useful here. Let $D_0\subset D_1$ be unital, with size vectors $a,b$ and inclusion matrix $L$, so that $L^ta=b$. The canonical traces agree on $D_0$ precisely when
+\[
+ Lb=na,\qquad n=\frac{\dim D_1}{\dim D_0}.
+\]
+Indeed a minimal projection in the $i$-th summand of $D_0$ has trace $a_i/\dim D_0$. Thus $n$ is a rational eigenvalue of $LL^t$, hence an integer. We call such an inclusion Markov. It need not be connected.
+
+Write $D_0\subset D_1\subset D_2\subset\ldots$ for the finite dimensional Jones tower and $f_j\in D_{j+1}$ for the projection onto $D_{j-1}$ in $L^2(D_j)$. The size vectors are successively $a,b,na,nb,\ldots$, by transposing the inclusion matrix at each step. The expectations for the canonical traces satisfy
+\[
+ E_{D_j}(x f_j y)=n^{-1}xy,\qquad x,y\in D_j.
+\]
+These are the finite dimensional basic construction formulas of \cite{fps}.
+
+Suppose that $G$ acts on $D_1$ preserving $D_0$ and both traces. The extension to the tower fixes the Jones projections. Indeed the orthogonal projection onto $D_0$ intertwines the representations, and conjugation by the representation on $L^2(D_1)$ acts on the left multiplication algebra by the given action. This gives the extension on $D_2$, preserving the trace by the displayed formula. We can now repeat the argument.
+
+\begin{thm}\label{tower}
+With $X_j=D_j\mathbin{\Box}_G P$, assume that $X_0,X_1$ are factors. Then $X_0\subset X_1$ has index $n$ and its Jones tower is
+\[
+ X_0\subset X_1\subset X_2\subset\ldots
+\]
+with Jones projections $f_j\otimes1$, expectations induced from the $D_j$ and traces induced from the product traces.
+\end{thm}
+\begin{proof}
+Proposition \ref{algebra} gives $[X_i:M]=\dim D_i$ for $i=0,1$. Dividing gives the index. The equivariant surjection $D_j\otimes D_j\to D_{j+1}$ given by $x\otimes y\to xf_jy$ has an equivariant linear right inverse, by complete reducibility. By Proposition \ref{spectral} its image after applying $F$ is the span of $X_j(f_j\otimes1)X_j$, which therefore equals $X_{j+1}$.
+
+The orthogonal projections giving the expectations are equivariant. Restricting them gives the expectations on the $X_j$, the compression relation and the Markov trace formula. By faithfulness of the traces this identifies each step with the basic construction of Jones \cite{jones}, starting with $X_0\subset X_1$. This is the semidual part of the argument in \cite{fixed}.
+\end{proof}
+
+We next compute the whole lattice, including its diagonal. For this computation we need no factoriality assumption on the $X_i$. We write $\beta(a)=\sum a_{(0)}\otimes a_{(1)}$ for the right actions.
+
+\begin{thm}\label{lattice}
+For $0\leq i\leq j$ we have
+\[
+ X_i'\cap X_j=\left\{\sum b\otimes c\in D_j\mathbin{\Box}_G C\
+ \bigg|\ \sum ba\otimes c=\sum a_{(0)}b\otimes(a_{(1)}\triangleright c),\ a\in D_i\right\}.
+\]
+At $i=j$ the space on the right is the center of $X_i$.
+\end{thm}
+\begin{proof}
+Commuting with $1\otimes M$ puts the entries of $z=\sum b\otimes c$ in $C$. Choose an orthonormal basis $(a_l)$ of $D_i$ and write $\beta(a_m)=\sum_l a_l\otimes v_{lm}$. For $y\in F(v)$ the commutator of $z$ with $\sum_l a_l\otimes y_l$ is
+\[
+ \sum_m\left(\sum ba_m\otimes c-\sum_l\sum a_l b\otimes(v_{lm}\triangleright c)\right)(1\otimes y_m)
+\]
+by Proposition \ref{transport}. Vanishing of each parenthesis suffices. For necessity take $y_l=V_{lp}$, multiply on the right by $1\otimes V_{rp}^*$ and sum over $p$. This isolates the parenthesis with $m=r$.
+\end{proof}
+
+When $C=\mathbb C$ the dual action is the counit. The equations reduce to ordinary commutation, giving $(D_i'\cap D_j)^G$ and the familiar condition $Z(D_i)\cap D_i^G=\mathbb C$ at each endpoint. In general the latter condition remains necessary, but is no longer sufficient. For example, take the coproduct example of Section 1 and a transitive action on a finite set with at least 2 points. The resulting algebra is a direct sum of copies of $M$.
+
+For $D_0=\mathbb C$ the first row is simply $D_j\mathbin{\Box}_G C$. The next row already uses the dual action. For $D_1=\mathbb C^N$ let $u$ be the magic unitary of the action. In $D_j=M_N(\mathbb C)\otimes D_{j-2}$, $j\geq2$, the equations at level 1 become
+\[
+ \delta_{lb}z_{ab}=(id\otimes(u_{al}\triangleright\,\cdot\,))z_{ab}
+ \qquad(1\leq a,b,l\leq N).
+\]
+For fixed $a$ the maps $u_{al}\triangleright\,\cdot\,$ are idempotents with pairwise zero products and sum the identity. Thus the equation for $l=b$ suffices. These are precisely the maps $\Theta_{ab}$ of \cite{integer}.
+
+\section{Planar operations and graphs}
+
+We give the tensor product formula first. Thinking of a rectangular box as an operator from one tensor power to another, vertical composition is matrix multiplication. In horizontal composition the order of the coefficients matters.
+
+\begin{thm}\label{hom}
+The space of all $M$-bimodule maps $F(v)\to F(w)$ is naturally identified with
+\[
+ \mathcal E(v,w)=\{T\in B(H_v,H_w)\otimes C\mid
+ (id\otimes\alpha)T=w_{12}T_{13}v_{12}^*\}.
+\]
+Composition and adjoint are the usual ones. For $T\in\mathcal E(v,w)$ and $S\in\mathcal E(x,y)$ the tensor product is given by
+\[
+ (T\boxtimes S)_{ik,jl}=\sum_p T_{ip}(v_{pj}\triangleright S_{kl})
+\]
+with input $v\otimes x$ and output $w\otimes y$.
+\end{thm}
+\begin{proof}
+In the bases of Proposition \ref{spectral} a right module map is a matrix $t$ over $M$. Put $T=WtV^*$. This gives the covariance equation and its converse, using $t=W^*TV$. The remaining condition $t\lambda_v(a)=\lambda_w(a)t$ says exactly that the entries of $T$ belong to $C$. The map acts on columns by left matrix multiplication. Unitarity gives both the composition and the adjoint rules.
+
+For columns $\xi\in F(v)$ and $\eta\in F(x)$ the output on their product is
+\[
+ \sum_{p,l}T_{ip}\xi_p S_{kl}\eta_l
+ =\sum_{p,j,l}T_{ip}(v_{pj}\triangleright S_{kl})\xi_j\eta_l.
+\]
+Such products span, proving the formula.
+\end{proof}
+
+Scalar intertwiners are represented by the same scalar matrices. In particular for $D_0=\mathbb C$ and $D=D_1$ we can use the multiplication $m$ and the unit $\eta$ of $D$ without change. With $v$ the representation on $L^2(D)$, we have
+\[
+ Hom_{M-M}(L^2(M),L^2(X_1)^{\otimes_M k})
+ =\mathcal E(1,v^{\otimes k}).
+\]
+This is the positive $k$-box space by bending the strings of the inclusion bimodule. In these coordinates one must distinguish the tensor product of columns from the algebra product of a box space.
+
+Here is an example of a planar operation. For $D=\mathbb C^N$ take the orthonormal basis $\sqrt N e_i$ and put $U=m^*\eta=\sum_i e_i'\otimes e_i'$ in this basis, with $e_i'=\sqrt N e_i$. Bending the first $u$-string to the end uses
+\[
+ (U^*\boxtimes1^{\otimes k})(1\boxtimes\xi\boxtimes1)U.
+\]
+We have written the identity of $u$ as $1$. Thus the result on a column is
+\[
+ (rot\,\xi)_{i_2\ldots i_k a}
+ =\sum_r u_{ra}\triangleright\xi_{r i_2\ldots i_k}.
+\]
+Indeed the initial cup gives equal indices $a,a$, passing the first index through $\xi$ gives $u_{ra}$, and the final cap identifies $r$ with the first output index of $\xi$. This rotates one pair of strings in the shaded picture. For scalar coefficients we get ordinary cyclic rotation.
+
+For a general finite dimensional inclusion we must also change the algebra over which we tensor. The following projection does this inside the category just computed.
+
+\begin{lem}\label{balance}
+Let $X=D\mathbin{\Box}_G P$ be a factor, $d=\dim D$, and let $Y,Z$ be finite bimodules with a right and a left $X$-action respectively. In $Y\otimes_M Z$ the relative tensor product over $X$ is represented by the orthogonal projection
+\[
+ p_X(\xi\otimes\zeta)=d^{-1}\sum_a \xi b_a\otimes b_a^*\zeta
+\]
+where the $b_a$ form a right orthonormal basis of $X$ over $M$. The tensor inserted between the module actions is $d^{-1}m_X^*\eta_X$, with $m_X,\eta_X$ the multiplication and unit over $M$.
+\end{lem}
+\begin{proof}
+The basis expansion gives $m_X^*(x)=\sum_a b_a\otimes b_a^*x=\sum_a xb_a\otimes b_a^*$. Hence
+\[
+ J(\xi\otimes_X\zeta)=d^{-1/2}\sum_a\xi b_a\otimes_M b_a^*\zeta
+\]
+is balanced. For clarity write $[\,\xi',\xi\,]_X$ for the right module scalar product linear in $\xi$, and put $x=[\,\xi',\xi\,]_X$. Pairing the displayed sum with $\xi'\otimes_M\zeta'$ uses
+\[
+ \sum_a E_M(x b_a)b_a^*=x.
+\]
+Thus $J^*(\xi'\otimes_M\zeta')=d^{-1/2}\xi'\otimes_X\zeta'$. These computations on bounded vectors give $J^*J=1$ by Proposition \ref{algebra}, and $JJ^*=p_X$.
+\end{proof}
+
+All the maps in this lemma are available from Theorem \ref{hom} once we know the module actions. In particular a map on a tensor product over $M$ which factors through the algebraic balancing map is restricted to the range of $p_X$ and divided by $\sqrt d$ to obtain the corresponding map on the tensor product over $X$.
+
+\begin{thm}\label{planar}
+For $X_0,X_1$ factors, the traced standard invariant of $X_0\subset X_1$, including the planar operations, is determined by $D_0\subset D_1$ with its action and the algebra $C$ with its $2$ actions. No commutativity condition on the finite dimensional inclusion is needed.
+\end{thm}
+\begin{proof}
+Put $A=X_0$, $B=X_1$, $n=[B:A]$. Start with $L^2(A)$ and $L^2(B)$ as $M$-bimodules. Their multiplications, units and the inclusion are scalar matrices in Theorem \ref{hom}, by Proposition \ref{algebra}. This gives all the actions on $H={}_A L^2(B)_B$ and $\bar H={}_B L^2(B)_A$, identifying the conjugate by adjunction in $B$.
+
+Form the alternating words in $H,\bar H$ using Lemma \ref{balance} at each join. The outside actions descend because they commute with the actions at the join. Take the corners of the matrix spaces in Theorem \ref{hom} by the resulting projections and impose intertwining of the 2 outside actions. This gives exactly the bimodule maps between the words, including the endomorphisms giving both shadings of the box spaces. Composition is inherited and horizontal juxtaposition uses the projection at the new join.
+
+For completeness the 2 cups, before normalization, are the inclusion $L^2(A)\to L^2(B)=H\otimes_B\bar H$ and the adjoint of multiplication
+\[
+ L^2(B)\longrightarrow \bar H\otimes_A H,\qquad
+ b\to\sum_l q_l\otimes_A q_l^* b
+\]
+for a right basis $(q_l)$ of $B$ over $A$. Multiplication over $A$ is obtained from multiplication over $M$ by the preceding lemma, so no choice of the $q_l$ is needed. The conjugate equations are the 2 basis expansions, and the squared norms are 1 and $n$. Multiply the cups by $n^{1/4}$ and $n^{-1/4}$ respectively and use their adjoints for the caps.
+
+Cutting a tangle into boxes, strings and extrema now gives all its operations, by the bimodule construction of Jones \cite{plan} and Das, Ghosh and Gupta \cite{dgg}. These are the cups for the trace expectation. We keep the 2 closures separately in the nonextremal case. The traces on the Jones tower itself are those of Theorem \ref{tower}.
+\end{proof}
+
+In the minimal case all matrices in Theorem \ref{hom} are scalar intertwiners. If in addition $D_0\subset Z(D_1)$, the identification with the fixed point algebra of the graph planar algebra will be discussed in Section 4.
+
+We explain how to do this calculation on a graph. We begin with $D_0=\mathbb C$ and $D_1=D=\bigoplus_r M_{b_r}(\mathbb C)$. Write $n=\sum_r b_r^2$ and $\delta=\sqrt n$. The graph $\Gamma=\Gamma(D)$ has one even vertex $o$, and $b_r$ edges from $o$ to the odd vertex $r$. We use the eigenvector
+\[
+ \mu(o)=1,\qquad \mu(r)=b_r/\delta.
+\]
+Thus $\mu$ is the square of the spin vector in the convention of Jones \cite{graph}, as in Tarrago and Wahl \cite{tw}. Here are the graphs of $\mathbb C^3$, $M_3(\mathbb C)$ and $\mathbb C\oplus M_2(\mathbb C)$, with the even vertex on the left.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=-2pt,thick]
+\begin{scope}
+\foreach \y/\r in {.72/1,0/2,-.72/3}{
+ \draw (0,0)--(1.48,\y); \fill (1.48,\y) circle(2.2pt) node[right=3pt] {$\r$};}
+\draw[fill=white] (0,0) circle(2.4pt) node[left=3pt] {$o$};
+\node at (.74,-1.23) {$\mathbb C^3$};
+\end{scope}
+\begin{scope}[xshift=4.4cm]
+\draw (0,0) ..controls (.48,.85) and (1,.85).. (1.48,0);
+\draw (0,0)--(1.48,0);
+\draw (0,0) ..controls (.48,-.85) and (1,-.85).. (1.48,0);
+\draw[fill=white] (0,0) circle(2.4pt) node[left=3pt] {$o$};
+\fill (1.48,0) circle(2.2pt) node[right=3pt] {$1$};
+\node at (.74,-1.23) {$M_3(\mathbb C)$};
+\end{scope}
+\begin{scope}[xshift=8.8cm]
+\draw (0,0)--(1.48,.65);
+\draw (0,0) ..controls (.56,.04) and (1,-.05).. (1.48,-.44);
+\draw (0,0) ..controls (.46,-.77) and (.91,-.9).. (1.48,-.44);
+\draw[fill=white] (0,0) circle(2.4pt) node[left=3pt] {$o$};
+\fill (1.48,.65) circle(2.2pt) node[right=3pt] {$1$};
+\fill (1.48,-.44) circle(2.2pt) node[right=3pt] {$2$};
+\node at (.74,-1.23) {$\mathbb C\oplus M_2(\mathbb C)$};
+\end{scope}
+\end{tikzpicture}
+\]
+A positive $k$-box in the graph planar algebra has a basis of loops of length $2k$ starting at $o$. Cut the loop at the opposite point and write $[p,q]$ for the resulting 2 paths from $o$ to the same vertex. Thus we go along $p$ and come back along $q$. Write $t(p)$ for the endpoint and $\bar a$ for an edge traversed backwards. We have
+\[
+ [p,q]^*=[q,p],\qquad [p,q][r,s]=\delta_{qr}[p,s],\qquad
+ \tau_k([p,q])=\delta_{pq}\frac{\mu(t(p))}{\delta^k}.
+\]
+In degree 1, the edges $a,b$ going to $r$ give the matrix unit $e^r_{ab}$. In degree 2 every path $a\bar b$ corresponds to a vector of the orthonormal basis
+\[
+ d_{a\bar b}=\sqrt{n/b_r}\,e^r_{ab}
+\]
+of $L^2(D)$. This gives the path matrix units in $D_2=B(L^2(D))$. Continuing gives $D_k$ in all degrees, by alternating a full matrix algebra on the 2-step paths and a final copy of $D$ in odd degree.
+
+For the action of a tangle one labels the regions by vertices and the strings by incident edges, respecting the prescribed boundary loops. At a local extremum enclosing $y$ with $x$ outside, the factor is $\sqrt{\mu(y)/\mu(x)}$. Multiply these factors and sum over the internal labels. For instance, a circle in a region labelled $x$ gives $\sum_{a:x\to y}\mu(y)/\mu(x)=\delta$. In the third graph the 2 odd vertices contribute $1/\sqrt5$ and $4/\sqrt5$ to the sum at $o$.
+
+Here are the operations of \cite{fps}, drawn in degree 2. We read from bottom to top, with the distinguished interval on the left. A pair of adjacent strings starting in an unshaded region represents one copy of $L^2(D)$. We omit the shading when it follows from this convention.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,thick]
+\begin{scope}
+\foreach \x in {-.26,.26}{\draw (\x,0)--(\x,2);}
+\draw[fill=white] (-.49,.28) rectangle (.49,.84) node[midway] {$y$};
+\draw[fill=white] (-.49,1.16) rectangle (.49,1.72) node[midway] {$x$};
+\node at (0,-.43) {$xy$};
+\end{scope}
+\begin{scope}[xshift=2.3cm]
+\foreach \x in {-.56,-.04,.59}{\draw (\x,0)--(\x,2);}
+\draw[fill=white] (-.79,.69) rectangle (.19,1.31) node[midway] {$x$};
+\node at (0,-.43) {$I_2(x)$};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\foreach \x in {-.86,-.34,.32,.84}{\draw (\x,0)--(\x,2);}
+\draw[fill=white] (.09,.69) rectangle (1.07,1.31) node[midway] {$x$};
+\node at (.1,-.43) {$J_2(x)$};
+\end{scope}
+\begin{scope}[xshift=8.25cm]
+\draw (-.74,0)--(-.74,2);
+\draw (-.22,.75)--(-.22,.56) .. controls (-.22,-.09) and (.76,-.09).. (.76,.56)
+ --(.76,1.44) .. controls (.76,2.09) and (-.22,2.09).. (-.22,1.44)--(-.22,1.25);
+\draw[fill=white] (-.97,.69) rectangle (.01,1.31) node[midway] {$x$};
+\node at (-.08,-.43) {$\delta E_1(x)$};
+\end{scope}
+\begin{scope}[xshift=10.72cm]
+\draw (-.49,0)--(-.49,.26) arc(180:0:.49)--(.49,0);
+\draw (-.49,2)--(-.49,1.74) arc(180:360:.49)--(.49,2);
+\node at (0,-.43) {$\delta f_1$};
+\end{scope}
+\end{tikzpicture}
+\]
+For example, writing $x=t(p)=t(q)$ and $a,b$ for edges out of $x$, the right inclusion and the normalized expectation are
+\[
+ I_k[p,q]=\sum_{a:x\to y}[pa,qa],\qquad
+ E_k[pa,qb]=\delta_{ab}\frac{\mu(y)}{\delta\mu(x)}[p,q]
+\]
+where $y=t(a)$, with zero also when the truncated paths have different endpoints. The projection in degree $k+2$ is
+\[
+ f_{k+1}=\sum_{p,a,b}
+ \frac{\sqrt{\mu(t(a))\mu(t(b))}}{\delta\mu(t(p))}
+ [pa\bar a,pb\bar b].
+\]
+Here $p$ has length $k$, and both edges start at $t(p)$. On each such block the displayed matrix is a rank one projection by the eigenvector equation. At $k=0$ it is the projection onto $1_D$.
+
+What becomes of these pictures in the semidual case? For $D_0=\mathbb C$ and factorial upper endpoint put $\mathcal P_{k,+}=M'\cap X_k$. By Theorem \ref{lattice} every box is a sum
+\[
+ z=\sum_{p,q}[p,q]\otimes c_{pq}\in D_k\mathbin{\Box}_G C.
+\]
+The covariance equation concerns the whole sum. One cannot, in general, label an individual loop by an arbitrary element of $C$. Let $v$ be the representation on the 2-step paths in the basis $(d_a)$, where $a$ now denotes a path of length 2.
+
+\begin{thm}\label{loops}
+For $\mathbb C\subset D$ with factorial endpoints, multiplication of positive boxes is matrix multiplication with coefficients in $C$. The right inclusions and expectations act on the paths as above, and the Jones projections have scalar coefficients. The $2$-string shift on the left is
+\[
+ J_k(z)=\sum_{a,b,p,q}[ap,bq]\otimes(v_{ab}\triangleright c_{pq}).
+\]
+In particular a scalar coefficient adds the same $2$-step path to both halves of a loop.
+\end{thm}
+\begin{proof}
+The first assertions follow from Theorem \ref{tower} and the path formulas. For the shift, put $H=L^2(D)$. In degree $2r$ the paths give $B(H^{\otimes r})$, and in degree $2r+1$ they give $B(H^{\otimes r})\otimes D$, with $D$ acting by left multiplication on the last $H$. These are the endomorphism spaces of the alternating words in Section 3 before imposing covariance and adding coefficients. Indeed one pair of strings gives the regular space $H$, and a last single string imposes right $D$-linearity on the last leg. After applying $F$ the last condition is right $X_1$-linearity. The identification agrees with the tower starting at $D$ and $B(H)$, since it preserves the inclusions and the projections just computed, which generate the successive steps.
+
+Adding a pair on the left is $1_v\boxtimes z$. Theorem \ref{hom} gives precisely the displayed entries. In odd degree apply the formula with the last $D$ represented by left multiplication, whose matrix entries are scalar linear combinations of those in $D$. This proves the assertion in both cases.
+\end{proof}
+
+For the spin graph of $\mathbb C^n$ the 2-step paths are just the $n$ choices of a leaf. In particular $f_1=n^{-1}\sum_{a,b}[a,b]$ and a coefficient $c$ of a box becomes the matrix $(u_{ab}\triangleright c)_{ab}$ in the shift. The usual diagonal repetition of $c$ is recovered exactly when this matrix is $1\otimes c$.
+
+For the other shading we have $\mathcal P_{k,-}=X_1'\cap X_{k+1}$. Draw an extra string on the left, and impose commutation with $X_1$ by Theorem \ref{lattice}. Conversely this string can be closed on the left, dividing by $\delta$. This realizes the negative boxes inside the positive ones, with a planar left inverse. In particular a map on the positive pictures preserving the shaded calculus determines the map on both shadings. For an arbitrary tangle the prescription of Theorem \ref{planar} applies. One can first bend all the inputs and outputs into pairs, using the 2 cups there. Matrix products, adjoints, and $1_v\boxtimes z$ together with $z\boxtimes1_v$ then compute the resulting rectangles. The latter operation has no action on the coefficients.
+
+We illustrate the passage between rectangles and columns with the rotation computed above for $\mathbb C^n$. In the following picture a double line stands for a pair of strings. The 3 outputs of $\xi$ are initially ordered $r,i,j$.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,thick]
+\draw[double,double distance=2pt] (1.2,1.08)--(1.2,1.52) arc(0:180:.6)
+ --(0,.22) ..controls (0,-.96) and (4.8,-.96).. (4.8,.22)--(4.8,2.21);
+\foreach \x in {2.4,3.6}{\draw[double,double distance=2pt] (\x,1.08)--(\x,2.21);}
+\draw (.86,.42) rectangle (3.94,1.08) node[midway] {$\xi$};
+\node at (.94,1.39) {$r$};
+\node at (2.4,2.46) {$i$}; \node at (3.6,2.46) {$j$}; \node at (4.8,2.46) {$a$};
+\node[anchor=west] at (5.55,.97) {$\displaystyle \sum_r u_{ra}\triangleright\xi_{rij}.$};
+\end{tikzpicture}
+\]
+The lower bend inserts the 2 equal labels of the cup. The left pair passes the coefficient of $\xi$ before meeting the upper bend. This is the step that distinguishes the formula from an ordinary rotation of loops. For example, on a scalar column the sum reduces to $\xi_{aij}$, since $\varepsilon(u_{ra})=\delta_{ra}$.
+
+\section{Commuting inclusions and stabilizers}\label{vertices}
+
+Let us discuss the hypothesis $[D_0,D_1]=0$ of \cite{fps}. In this case $D_0\subset Z(D_1)$, so $D_0=\mathbb C^s$. Write $p_i$ for its minimal projections and put $B_i=p_iD_1$. With $n=\dim D_1/s$ the trace condition is simply
+\[
+ \dim B_i=n\qquad(1\leq i\leq s).
+\]
+Thus the graph is a union of stars with multiplicities. At vertex $i$ there is one edge of multiplicity $b$ for each summand $M_b(\mathbb C)$ of $B_i$. The sum of the squares of the multiplicities is $n$.
+
+\begin{prop}\label{stars}
+The projections $p_i$ are central in every $D_k$. Writing $D_k^i=p_iD_k$ and $H_i=L^2(B_i)$, we have
+\[
+ D_{2r}^i=B(H_i)^{\otimes r},\qquad
+ D_{2r+1}^i=B(H_i)^{\otimes r}\otimes B_i.
+\]
+At an even to odd step we tensor with the unit of $B_i$, and at an odd to even step we represent the last copy of $B_i$ by left multiplication.
+\end{prop}
+\begin{proof}
+Every Jones projection commutes with $D_0$. Thus the central projections persist by induction and each tower starts at $\mathbb C p_i\subset B_i$. The basic construction is $B(H_i)$, with the projection onto the unit vector $1_{B_i}$. The next inclusion in the basic construction is $B(H_i)\subset B(H_i)\otimes B_i$, since the right $B_i$-module $B(H_i)$ is free of rank $n$. More explicitly, on
+\[
+ L^2(B(H_i))=H_i\otimes\bar H_i
+\]
+the right action is on $\bar H_i$, and its commutant on that leg is a copy of $B_i$ under $\bar x\to x^*$. Repeating the basic construction after tensoring by a matrix algebra gives the formulas.
+\end{proof}
+
+For the second row of the tower considered in \cite{fps}, with the ordering just given, we have for $r\geq1$
+\[
+ \begin{split}
+ B_i'\cap D_{2r}^i&=B_i^{\mathrm{opp}}\otimes B(H_i)^{\otimes(r-1)},\\
+ B_i'\cap D_{2r+1}^i&=B_i^{\mathrm{opp}}\otimes B(H_i)^{\otimes(r-1)}\otimes B_i.
+ \end{split}
+\]
+Indeed, the commutant of left multiplication on the first leg is right multiplication. At level 1 one gets $Z(B_i)$. The first row uses only centrality of $D_0$, and we give a direct argument for the planar operations below.
+
+Write $\beta(p_j)=\sum_i p_i\otimes u_{ij}$. For $X_0$ a factor, $D_0^G=\mathbb C$ since $D_0$ is commutative. Hence $h(u_{ij})=1/s$ by Haar averaging. Evaluation $\pi_i$ at $p_i$ gives a normal unital homomorphism on $X_0$, with image $P_i\subset P$. It is injective by factoriality, and $[P_i:M]=s$.
+
+\begin{thm}\label{vertex}
+Put $C_i=P_i'\cap P$. Then
+\[
+ C_i=\{c\in C\mid u_{ij}\triangleright c=\delta_{ij}c\ \forall j\}
+     =u_{ii}\triangleright C.
+\]
+For every $k$, the positive box algebra is
+\[
+ X_0'\cap X_k=(D_k\mathbin{\Box}_G C)\cap
+ \bigoplus_i(D_k^i\otimes C_i).
+\]
+In particular the extra coefficient condition at each vertex is independent of the level.
+\end{thm}
+\begin{proof}
+For $x=(x_j)\in X_0$ the exchange formula gives $x_i c=\sum_j(u_{ij}\triangleright c)x_j$. Commuting with every $x_i$ is equivalent to the equations in the statement, by taking the columns of a unitary eigenmatrix for $u$ and cancelling it on the right. The projections in a row of $u$ are orthogonal and sum to 1, giving the second equality. Now $x$ acts in the $i$-th summand of $D_k\otimes P$ as $1\otimes x_i$. This gives the last formula.
+\end{proof}
+
+In particular the map $c\to u_{ii}\triangleright c$ is a normal conditional expectation on $C$. It is unital and completely positive by the eigenmatrix formula, and is a projection onto the subalgebra $C_i$. We give next a separate averaging formula which computes the boxes inside a single summand.
+
+\begin{lem}\label{aver}
+Let $D$ be a finite dimensional right $G$-algebra, $v$ its representation in an orthonormal basis $(d_a)$ and $z=\sum_a d_a\otimes z_a$. The trace preserving conditional expectation $E$ onto $D\mathbin{\Box}_G P$ is given by
+\[
+ E(z)_b=\sum_a(h\otimes id)\big((v_{ab}^*\otimes1)\alpha(z_a)\big)
+\]
+in the same basis.
+\end{lem}
+\begin{proof}
+On a column of coefficients of an irreducible $w$ in $P$ this is the usual averaging of a scalar matrix $T$ to an intertwiner, namely $(id\otimes h)(v^*(T\otimes1)w)$. Indeed expansion in that column gives the displayed formula. By Haar invariance the resulting matrix intertwines $w$ and $v$, and the average fixes every such matrix. Thus $E$ takes values in the equalizer and is the identity there, first on polynomial elements and then by normality.
+
+For $y$ in the equalizer the scalar product with $E(z)$ is
+\[
+ \sum_{a,b}(h\otimes\tau)\big((v_{ab}\otimes y_b)^*\alpha(z_a)\big)
+ =\sum_a\tau(y_a^*z_a).
+\]
+This identifies the orthogonal projection for the product trace and proves the assertion.
+\end{proof}
+
+Write $E_k$ for this expectation on $D_k\otimes P$, and write $\pi_i$ and $\iota_i$ for projection onto the $i$-th summand and extension by zero. The trace on the summand is normalized.
+
+\begin{thm}\label{compression}
+Suppose $X_0,X_1$ are factors. At any vertex $i$ the map
+\[
+ T_{ki}=s\,\pi_i E_k\iota_i
+\]
+is the trace preserving conditional expectation onto $\pi_i(X_k)$. It restricts to the trace preserving conditional expectation of $D_k^i\otimes C_i$ onto $\pi_i(X_0'\cap X_k)$. On either range the inverse of evaluation is $sE_k\iota_i$.
+\end{thm}
+\begin{proof}
+Since $p_i$ commutes with $X_k$, bimodularity gives $E_k(p_i)\in Z(X_k)$. All the $X_k$ are factors and the trace of $p_i$ is $1/s$. Thus
+\[
+ E_k(\iota_i\pi_i(z))=E_k(p_i z)=z/s\qquad(z\in X_k).
+\]
+This proves the inverse formula. The map $T_{ki}$ is unital, completely positive, bimodular over $\pi_i(X_k)$ and fixes this algebra. Evaluation preserves the normalized trace by factoriality, so $T_{ki}$ preserves it as well.
+
+For $z\in D_k^i\otimes C_i$ the element $\iota_i(z)$ commutes with $X_0$, hence so does $E_k\iota_i(z)$. Conversely the evaluation of every element of the relative commutant belongs to $D_k^i\otimes C_i$ by Theorem \ref{vertex}. This proves the restriction assertion.
+\end{proof}
+
+In particular all box spaces are obtained from the tower of $\mathbb C\subset B_i$ at one vertex. For the planar operations one lifts the entries by $sE_k\iota_i$, performs the operations of Section 3 and evaluates again at $i$. The inclusions, traces, expectations and Jones projections can be used directly at the vertex, since the maps on the finite tower preserve its summands. One must retain the dual action for the general horizontal product.
+
+We can now give the shift directly on the union of stars. Use the orthonormal basis of $L^2(D_1)$ consisting of the 2-step path vectors inside $H_i$, multiplied by $\sqrt s$. Denote its representation by $v$, indexed by pairs $(i,a)$. Expand $z$ as in Theorem \ref{vertex}, with coefficients $c^i_{pq}\in C_i$. Then
+\[
+ (J_k z)^i_{ap,bq}=v_{ia,ib}\triangleright c^i_{pq}.
+\]
+Indeed the tensor product over $D_0$ retains just equal vertices on both sides of a join. The balancing projection in Lemma \ref{balance} is the image of this equal-vertex projection, since the latter inserts $s^{-1}\sum_j(\sqrt s\,p_j)\otimes(\sqrt s\,p_j)$. Thus one compresses $1_v\boxtimes z$ to equal vertices on input and output, giving the formula. Equivariance of multiplication by $p_i$ gives $u_{ii}v_{ia,ib}=v_{ia,ib}=v_{ia,ib}u_{ii}$. In particular the entries remain in $C_i$.
+
+In the minimal case this gives $X_0'\cap X_k=D_k^G$ with the operations of the graph planar algebra. To see the identification directly, represent the matrix units of $D_k^i$ by pairs of paths from $i$ to a common endpoint. Multiplication concatenates matching half-paths. The adjoints of the units and products are taken for the canonical traces, giving the path weights of the Markov inclusion. These are the elementary cups and caps of the graph construction of Jones \cite{graph}. On scalar intertwiners Theorem \ref{hom} uses ordinary tensor product, and balancing over $D_0$ simply keeps the pairs with the same vertex. Thus the restrictions of the graph operations agree, including the shift, without using an identification of the mixed commutants. The same conclusion holds whenever all the $C_i$ are scalar.
+
+For a classical group let $G_i$ be the stabilizer of $i$. A tuple in $X_0$ is obtained by translating an element of $P^{G_i}$ along the orbit, so $P_i=P^{G_i}$. In Lemma \ref{aver} the average after restriction to the $i$-th summand is supported on $G_i$, which has measure $1/s$. Thus $T_{ki}$ is exactly stabilizer averaging and the whole inclusion becomes
+\[
+ P^{G_i}\subset B_i\mathbin{\Box}_{G_i}P
+\]
+at the chosen vertex.
+
+For a quantum group the formula at level zero is
+\[
+ T_{0i}=(\varphi_i\otimes id)\alpha,\qquad
+ \varphi_i(a)=s\,h(u_{ii}a).
+\]
+This is an idempotent state. Indeed applying the averaging formula to the coproduct projects onto the row space $span\{u_{ij}\mid 1\leq j\leq s\}$. To see this, a covariant column in $L^\infty(G)$ is $u$ times a scalar column, and the formula fixes the $i$-th entries by orthogonality in that row. Applying the counit on the polynomial algebra to the projection identity gives $\varphi_i*\varphi_i=\varphi_i$. For idempotent states and quantum subgroups see Franz and Skalski \cite{fs}. The state $\varphi_i$ associated to the group-like projection $u_{ii}$ was studied by McCarthy \cite{mc}. We give the action version of Proposition 3.3 there.
+
+\begin{prop}\label{strictstab}
+For the fundamental action of $S_s^+$, $s\geq4$, the algebra $P_i$ is strictly smaller than the fixed algebra for the quantum stabilizer $S_{s-1}^+$, for every semidual action with $X_0$ a factor.
+\end{prop}
+\begin{proof}
+The stabilizer quotient sends $u_{ij}$ to $\delta_{ij}$ in row $i$, so it fixes $P_i$. Restriction of the action is understood first on polynomial elements. It extends in the trace representation by invariance of the trace, using the isometry of the action on the tensor product of the 2 trace spaces and polynomial density.
+
+Put $w=u^{\otimes3}$. Its restriction is $(1+u')^{\otimes3}$ for the fundamental representation $u'$ of $S_{s-1}^+$. The dimension of the fixed rows is therefore $1+3+6+5=15$, by \cite{generic} for $s\geq5$. At $s=4$ we have $S_3^+=S_3$, and the first 3 moments are again $1,2,5$, by counting orbits of tuples according to their equality partitions. Among scalar rows $t$, those for which $tw$ has all its entries in the span of the $u_{ij}$ with $i$ fixed form a space of dimension at most
+\[
+ \dim Hom_G(w,u)=\dim Fix(u^{\otimes4})=14.
+\]
+Indeed write $tw=\sum_j u_{ij}r_j$ with scalar rows $r_j$. Applying the coproduct and comparing the linearly independent row entries gives $r_j w=\sum_l u_{jl}r_l$, and applying the counit gives $t=r_i$.
+
+Choose a stabilizer fixed row outside this space and a unitary eigenmatrix $W$ for $w$. The entries of $tW$ are stabilizer fixed. If all belonged to $P_i$, their coactions would have first legs in the row space. Multiplication on the right by $W^*$ on the $P$-leg would give the same assertion for $tw$, a contradiction.
+\end{proof}
+
+This illustrates why averaging at one vertex survives for arbitrary $G$ even when replacing $G$ by a quantum stabilizer would change the inclusion.
+
+We finish the commuting case with a finite group example. One might hope to use $D_k\mathbin{\Box}_G C$ at every level, just as when $D_0=\mathbb C$. The next computation shows how much the restriction from $C$ to $C_i$ can change, even for an action on a finite set.
+
+\begin{thm}\label{finitevertex}
+For every $b\geq2$ there is a faithful action of a finite abelian group on a commuting Markov inclusion of index $b^2$, and $2$ semidual actions on hyperfinite factors with fixed points $R$, having the same traced algebra $C$ with its $G$-action. The positive box dimensions for $k\geq1$ are respectively
+\[
+ b^{2k-2},\qquad b^{2k-1}.
+\]
+In particular one inclusion is irreducible and the other has a $b$-dimensional first relative commutant.
+\end{thm}
+\begin{proof}
+Put $\Gamma=H\times K\times L$ with $H=K=L=\mathbb Z_b$, and take the dual group $G=\widehat\Gamma$ acting by the natural grading on
+\[
+ D_0=L(H)\subset D_1=L(\Gamma).
+\]
+Both algebras are commutative and the group traces are canonical. Let $H\times L$ act outerly on $R$ and let $K$ act trivially. Use the crossed product by $\Gamma$ with a scalar cocycle. Write $U,V,W$ for the implementing unitaries of the generators of $H,K,L$, with $b$-th powers 1. In the first example impose $UV=wVU$, in the second $WV=wVW$, where $w=e^{2\pi i/b}$, keeping all other pairs commuting. These relations are realized by the bicharacters
+\[
+ ((h,k,l),(h',k',l'))\to w^{hk'},\qquad
+ ((h,k,l),(h',k',l'))\to w^{lk'}
+\]
+respectively. The dual actions are semidual since each degree contains a unitary.
+
+In both cases $C=R'\cap P=L(K)$ with generator $V$, by outerness on the other 2 factors. The grading and trace coincide. The center of $P$ is scalar, since conjugation by $U$ or $W$ rotates $V$ by $w$. These are finite extensions of $R$. Dropping the redundant degree labels identifies the equalizer inclusion with
+\[
+ X_0=R\rtimes H\subset X_1=P.
+\]
+At every vertex of $D_0$ evaluation sends $U$ to a scalar multiple of $U$. Hence $P_i=R\rtimes H$, and $C_i$ is the part of $L(K)$ commuting with $U$. This gives $\mathbb C$ in the first case and $L(K)$ in the second. In contrast $D_1\mathbin{\Box}_G C$ has dimension $b$ in both.
+
+To count all the boxes, decompose $L^2(P)$ over $X_0$ using the $b^2$ normalizing unitaries $V^kW^l$. Their automorphism bimodules multiply according to $K\times L$, since scalar factors disappear. A summand is the unit precisely when it contains a central vector over $X_0$. For $l\ne0$ this is impossible by outerness of $H\times L$ on $R$, by expanding the vector in the $H$-degrees. For $l=0$ the only candidates are multiples of $V^k$. Thus there are respectively 1 and $b$ group elements giving the unit. In the $k$-th tensor power every group element occurs as a product in $(b^2)^{k-1}$ ways. This proves the formulas.
+\end{proof}
+
+The difference here is already in the positive boxes, although both the original coefficient algebra and the finite dimensional inclusion have been kept fixed. In Section 12 we give a different example where even the dimensions of all the boxes agree.
+
+\section{Equivariant bimodules and boxes}\label{relatives}
+
+We return to an arbitrary Markov inclusion $A=D_0\subset D=D_1$. For the rest of the general theory we suppose that $X=X_0$ and $B=X_1$ are factors. We want a dimension formula in which the contribution of the finite dimensional inclusion and that of the action on $P$ can be read separately. For the relation between algebra objects and irreducible discrete inclusions see Jones and Penneys \cite{cjp}. In our setting $M\subset P$ can be reducible.
+
+Consider the finite dimensional Hilbert $A$-bimodules with a unitary representation of $G$ for which both module actions intertwine. We denote the right coaction on such a bimodule $x$ by $\beta_x$. Thus
+\[
+ \beta_x(a\xi b)=\beta_A(a)\beta_x(\xi)\beta_A(b).
+\]
+Morphisms are equivariant bimodule maps. In particular $Y=L^2(D)$ is such an object and the unit is $L^2(A)$, denoted simply by $A$. Its endomorphisms are $Z(A)\cap A^G=\mathbb C$, since these elements give central elements of $X$.
+
+To tensor $x,y$ over $A$, take an orthonormal basis $(a_i)$ of $A$ for the canonical trace and put $d_0=\dim A$. We use the range of
+\[
+ p_A(\xi\otimes\zeta)=d_0^{-1}\sum_i \xi a_i\otimes a_i^*\zeta.
+\]
+This is an orthogonal projection by the matrix unit calculation of Proposition \ref{algebra} and centrality of the separability element $\sum_i a_i\otimes a_i^*$. It is equivariant since the inserted tensor is $\mu_A^*\eta_A$ for the multiplication and unit of $A$. On algebraic balanced tensors the identification with the range is $\xi\otimes_A\zeta\to\sqrt{d_0}\,p_A(\xi\otimes\zeta)$. Adjacent balancing projections commute, which gives associativity.
+
+\begin{defn}
+Let $\mathcal T_A$ be the category generated by $Y$ with this tensor product, taking all equivariant $A$-bimodule maps and closing under finite direct sums and subobjects. For $x$ simple in $\mathcal T_A$ put
+\[
+ f_k(x)=[Y^{\otimes_A k}:x],\qquad d_x=\frac{\dim_{\mathbb C}x}{\dim_{\mathbb C}A}.
+\]
+We take $Y^{\otimes_A0}=A$, and write $n=d_Y$ for the index, extending the dimension notation by additivity.
+\end{defn}
+
+The algebra object $Y$ has multiplication $m$ over $A$ and unit $\eta:A\to D$. It is self-dual with cup $m^*\eta$. Indeed the Frobenius identities on $D\otimes_A D$ and the unit identities give the 2 conjugate equations. Concretely, in the range description $m$ is ordinary multiplication divided by $\sqrt{d_0}$. Its adjoint is the adjoint of ordinary multiplication divided by $\sqrt{d_0}$, since the latter has balanced range. The Frobenius identities follow by taking adjoints of bimodularity of multiplication, and $mm^*=n\,id$. Thus $\mathcal T_A$ is rigid, since duals pass to subobjects. It is semisimple by finite dimensionality of its endomorphism algebras.
+
+\begin{thm}\label{relfun}
+The assignment $F_A(x)=x\mathbin{\Box}_G P$ with Hilbert space completion gives a faithful unitary tensor functor from $\mathcal T_A$ to the finite $X$-bimodules. Both the left and the right dimension of $F_A(x)$ equal $d_x$, and
+\[
+ F_A(Y)={}_X L^2(B)_X
+\]
+with its multiplication over $X$ and its inclusion of $L^2(X)$.
+\end{thm}
+\begin{proof}
+Before balancing we have the functor of Proposition \ref{spectral}. It sends the 2 actions of $A$ to the actions of $X$, and the adjoint of multiplication of $A$ over $\mathbb C$ to the adjoint of multiplication of $X$ over $M$. Thus it sends $p_A$ to exactly the projection $p_X$ of Lemma \ref{balance}. The normalization is the same since $[X:M]=d_0$. This gives the tensor maps, their associativity and the assertion about the algebra object. Faithfulness follows by applying a scalar matrix to all the columns of a unitary eigenmatrix.
+
+Restriction of $F_A(x)$ to $M$ has right dimension $\dim_{\mathbb C}x$ by Proposition \ref{spectral}. It has the same left dimension by entrywise adjunction and the trace. Restriction from $X$ to $M$ multiplies dimensions by $d_0$, proving the result.
+\end{proof}
+
+In particular the numbers $d_x$ are multiplicative under tensor products, and $d_{\bar x}=d_x$ by conjugation of the bimodules. We can now compute the multiplicities which replace those of $C$.
+
+\begin{thm}\label{relmult}
+For each simple $x$ in $\mathcal T_A$ let $m_A(x)$ be the dimension of the space of elements $\sum\xi\otimes c\in x\mathbin{\Box}_G C$ satisfying
+\[
+ \sum \xi a\otimes c=\sum a_{(0)}\xi\otimes(a_{(1)}\triangleright c),\qquad a\in A.
+\]
+Then $m_A(A)=1$, $0\leq m_A(x)\leq d_x$, and
+\[
+ a_k=\dim(X_0'\cap X_k)=\sum_{x\in Irr(\mathcal T_A)} f_k(x)m_A(x)
+\]
+for every $k\geq0$.
+\end{thm}
+\begin{proof}
+An $X$-central vector defines a copy of the unit bimodule by sending 1 to that vector. Indeed its vector functional on $X$ is tracial and thus a scalar multiple of the trace. In particular it is right bounded over $X$ and over $M$. The bounded vectors over $M$ are the columns of Section 1 with entries in $P$, by the finite free basis. Centrality over $M$ puts those entries in $C$. Commuting with the remaining columns of $X$ gives exactly the displayed equations by the cancellation argument of Theorem \ref{lattice}, with the left and right module actions replacing multiplication.
+
+Thus $m_A(x)$ counts copies of the unit in $F_A(x)$, giving the dimension bound and the assertion at the unit. By bending the inclusion strings the positive $k$-box space is
+\[
+ Hom_{X-X}(L^2(X),L^2(B)^{\otimes_X k}).
+\]
+Apply Theorem \ref{relfun} and decompose $Y^{\otimes_A k}$ before applying the functor.
+\end{proof}
+
+We can replace the intertwining equations in this computation by a single idempotent. This is useful if the action of the dual is given by matrices. Use an orthonormal basis $(a_r)$ of $A$ and write $\beta_A(a_t)=\sum_r a_r\otimes u_{rt}$. Here $u$ need not be a magic unitary.
+
+\begin{prop}\label{projection}
+On $x\mathbin{\Box}_G C$ extend by linearity the formula
+\[
+ \Omega_x(\xi\otimes c)=\frac1{\dim A}
+ \sum_{r,t}a_r\xi a_t^*\otimes(u_{rt}\triangleright c)
+\]
+for the summands of a tensor. This gives a basis independent idempotent with ordinary linear trace $m_A(x)$. For $x=D_k$ the same formula gives a conditional expectation from $D_k\mathbin{\Box}_G C$ onto $X_0'\cap X_k$.
+\end{prop}
+\begin{proof}
+Choose an eigenmatrix $U$ for $u$ and the corresponding right basis $q_j=\sum_r a_r\otimes U_{rj}$ of $X$ over $M$. On $M$-central vectors in $F_A(x)$ the formula becomes
+\[
+ \Omega_x(z)=d_0^{-1}\sum_j q_j z q_j^*.
+\]
+The map $b\otimes_M b'\to bzb'$ is balanced. Apply it to the basis identity
+\[
+ \sum_j bq_j\otimes_M q_j^*=\sum_j q_j\otimes_M q_j^*b
+\]
+for $b\in X$. This proves centrality of the image. The inserted tensor is the adjoint of multiplication at 1, giving basis independence. The map fixes central vectors since $\sum_j q_j q_j^*=d_0$. Taking the trace of this idempotent counts its rank. The space on which we take the trace is finite dimensional by Proposition \ref{multiplicity} applied to the underlying representation of $x$.
+
+For $D_k$ we use its natural outside $A$-actions, whether or not we have decomposed it into simples. The same computation gives a unital completely positive projection onto the relative commutant, bimodular over its range.
+\end{proof}
+
+For the commuting inclusions of Section 4, using $a_r=\sqrt s\,p_r$ gives precisely the vertex projections $u_{rr}\triangleright\,\cdot\,$. This computation also explains the role of the 2 actions. The compact action gives the finite dimensional space on which to work, and the dual action gives the idempotent on this space.
+
+The contribution of the unit in this formula has a planar interpretation. Put $b_k=f_k(A)$. The positive boxes of dimension $b_k$ are the maps from $A$ to $Y^{\otimes_A k}$ in the original category.
+
+\begin{thm}\label{exact}
+The scalar equivariant bimodule maps give a planar subalgebra, equal to the planar algebra of the minimal construction. The following conditions are equivalent.
+\begin{enumerate}
+\item $m_A(x)=0$ for every simple $x\ne A$ in $\mathcal T_A$.
+\item $a_k=b_k$ for every $k$.
+\item $F_A$ is full on $\mathcal T_A$.
+\item The scalar construction gives the entire planar algebra.
+\end{enumerate}
+These equivalences hold for every equivariant Markov inclusion with factorial endpoints.
+\end{thm}
+\begin{proof}
+The scalar maps are preserved by composition, adjunction, tensor products and cuts by the balancing projections. The cups and caps of Section 3 are obtained from scalar maps in this way. In particular the subspaces in both shadings are closed under all the operations. For the negative shading one imposes the outside $D$-actions on the scalar maps just as one imposes the $B$-actions after applying the functor. In the minimal case Theorem \ref{hom} gives precisely these maps. This also defines the scalar construction without choosing a minimal action.
+
+Every simple occurs in a power, so the first 2 conditions are equivalent by Theorem \ref{relmult}. Under the first condition the functor is full on morphisms out of the unit. By rigidity a morphism between any 2 objects can be bent to a morphism out of the unit, which gives fullness. Conversely fullness gives equality for the positive boxes. It gives the same for the negative boxes, since the additional intertwining equations are reflected by a faithful functor. The last condition clearly implies the second.
+\end{proof}
+
+When $A=\mathbb C$, $\mathcal T_A$ is the representation category generated by $v$ on $D$ and $m_A(x)=m(x)$. In the commuting case all objects in $\mathcal T_A$ have equal left and right actions of $A$, since this is so on $Y$ and passes to balanced products and subobjects. Thus the equations of Theorem \ref{relmult} reduce to the vertex conditions of Theorem \ref{vertex}.
+
+For the converse take $D_0=\mathbb C$, $D=D_1$. Let $\mathcal T$ be the full tensor category generated by $v$ on $D$, including sums and subobjects. Write $\mathcal C_v$ for the sum of its spectral spaces in $\mathcal C$.
+
+Since $v$ is self-conjugate by involution on $D$, this is a $*$-algebra, stable under the coefficients of $\mathcal T$ by Section 1. Theorem \ref{hom} only uses these data, since entries from $x$ to $y$ have spectrum in $y\otimes\bar x$.
+
+\begin{defn}
+By the marked standard invariant for $\mathbb C\subset D$ we mean the traced standard invariant together with the images of the maps
+\[
+ Hom_G(v^{\otimes k},v^{\otimes l})
+ \longrightarrow Hom_{M-M}(F(v)^{\otimes_M k},F(v)^{\otimes_M l})
+\]
+with each scalar intertwiner specified, for all $k,l\geq0$.
+\end{defn}
+
+The rectangular spaces here are read from the planar algebra by bending strings. In the case of a grading, for instance, the scalar projections onto homogeneous components of $D$ are specified, with the name of each degree retained. This information need not be visible in the abstract planar algebra.
+
+\begin{thm}\label{recover}
+For $M\subset D\mathbin{\Box}_G P$ a subfactor, the marked standard invariant and the algebra $\mathcal C_v$ with its coaction and the action of the coefficients of $\mathcal T$ determine each other up to isomorphism. The trace completion of $\mathcal C_v$ is determined as well.
+\end{thm}
+\begin{proof}
+One direction follows from Section 3. For the other, split the specified scalar projections in the tensor powers. For each irreducible $x$ in $\mathcal T$ we now know
+\[
+ K_x=\mathcal E(1,x)=\{(\xi_i)\in H_x\otimes C\mid
+ \alpha(\xi_i)=\textstyle\sum_j x_{ij}\otimes\xi_j\}.
+\]
+Take formal entries of these columns, linear in the column. This gives $\bigoplus_x H_x^*\otimes K_x$. Evaluation on the actual entries is a linear isomorphism onto $\mathcal C_v$ by the spectral decomposition. More explicitly, Haar orthogonality gives
+\[
+ \tau(\eta_j^*\xi_i)=\frac{\delta_{ij}}{\dim x}\sum_l\eta_l^*\xi_l
+\]
+for columns of the same irreducible, with zero for inequivalent irreducibles. The sum on the right is a scalar. Thus we know both the coaction and the scalar product.
+
+Products $\xi_i\zeta_j$ are the entries of $\xi\boxtimes\zeta$. To express them in the direct sum, decompose $x\otimes y$ using the specified scalar isometries. Adjoints $\xi_i^*$ are the entries of $(\xi^*\boxtimes1_{\bar x})U_x$, where $U_x(1)=\sum_i e_i\otimes\bar e_i$ is the scalar cup for $x\otimes\bar x$. Finally
+\[
+ (1_x\boxtimes\zeta\boxtimes1_{\bar x})U_x
+\]
+has entries $x_{ij}\triangleright\zeta_l$, in the order $i,l,j$. This recovers the second action, including its values on products by linearity and decomposition. All formulas are natural under changes of the scalar isometries. The trace representation gives the asserted completion.
+\end{proof}
+
+Thus a criterion for the old answer to remain valid is available without computing any rotations. Write $a_k$ for the positive box dimensions and $b_k=\dim Fix(v^{\otimes k})$ for their values in the minimal case.
+
+\begin{cor}\label{invisible}
+For an inclusion as in Theorem \ref{recover} we have
+\[
+ a_k=\sum_{x\in Irr(\mathcal T)}[v^{\otimes k}:x]m(x).
+\]
+Equality $a_k=b_k$ for all $k$ is equivalent to $\mathcal C_v=\mathbb C$. In that case the scalar intertwiners give all the planar operations. If $v$ generates $Rep(G)$, equality is equivalent to minimality.
+\end{cor}
+\begin{proof}
+Decompose $\mathcal E(1,v^{\otimes k})$ by scalar isometries. The trivial summand contributes $b_k$, and each nontrivial $x$ occurs in some power. If the other multiplicities vanish, Theorem \ref{hom} reduces to the scalar category on these powers.
+\end{proof}
+
+For example, start with a minimal action of $G_0$ on $P_0$ and use the product of this action with the coproduct of $\widehat{F_2}$ on $L(F_2)$. Here $F_d$ denotes the free group on $d$ generators. The new algebra is a factor and $C=L(F_2)$, whereas the fixed points and the inclusion are unchanged for every $D$ acted on through $G_0$. This explains the qualification concerning the generating representation.
+
+Let us make the marking more concrete, using the special tangles of Tarrago and Wahl \cite{tw}. Write $\mathcal P$ for the planar algebra of $M\subset B$ where $B=D\mathbin{\Box}_G P$. Put $\mathcal P(G)$ for the scalar part given by Theorem \ref{exact}. At positive degree $k$ it is $D_k^G$, with its given inclusion in $\mathcal P^\Gamma$. In a rectangle with $2r$ bottom and $2s$ top strings we mark the left interval, thus obtaining a box of degree $r+s$. The special tangle takes such a box $T$, puts $r$ pairs of strings into it and leaves $s$ pairs free. Here are the special tangle for $(1,2)$, the concatenation of 2 one-boxes, and the 2 ways to put a pair beside a box.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,thick]
+\begin{scope}
+\foreach \x in {-.81,-.27,.27,.81}{\draw (\x,1.53)--(\x,2.1);}
+\foreach \x in {-.27,.27}{\draw (\x,.49)--(\x,1.12);}
+\draw (-1.05,1.04) rectangle (1.05,1.62) node[midway] {$T$};
+\draw (-.51,-.08) rectangle (.51,.49) node[midway] {$\xi$};
+\node at (0,-.55) {$T\xi$};
+\end{scope}
+\begin{scope}[xshift=3.35cm]
+\foreach \x in {-.96,-.42,.42,.96}{\draw (\x,.98)--(\x,2.1);}
+\draw (-1.2,.37) rectangle (-.18,.98) node[midway] {$\xi$};
+\draw (.18,.37) rectangle (1.2,.98) node[midway] {$\zeta$};
+\node at (0,-.55) {$\xi\boxtimes\zeta$};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\foreach \x in {-.96,-.42}{\draw (\x,0)--(\x,2.1);}
+\foreach \x in {.42,.96}{\draw (\x,.98)--(\x,2.1);}
+\draw (.18,.37) rectangle (1.2,.98) node[midway] {$\zeta$};
+\node at (0,-.55) {$1_v\boxtimes\zeta$};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\foreach \x in {.42,.96}{\draw (\x,0)--(\x,2.1);}
+\foreach \x in {-.96,-.42}{\draw (\x,.98)--(\x,2.1);}
+\draw (-1.2,.37) rectangle (-.18,.98) node[midway] {$\zeta$};
+\node at (0,-.55) {$\zeta\boxtimes1_v$};
+\end{scope}
+\end{tikzpicture}
+\]
+In graph coordinates the strings occur in pairs because every 2 steps return to $o$. In the second picture the coefficient of $(i,j)$ is $\xi_i\zeta_j$. In the last 2 pictures the coefficients, with $a$ the incoming path, are respectively
+\[
+ (1_v\boxtimes\zeta)_{ij,a}=v_{ia}\triangleright\zeta_j,\qquad
+ (\zeta\boxtimes1_v)_{ji,a}=\zeta_j\delta_{ia}.
+\]
+Thus the distinction between the last 2 pictures records the entire second action when $v$ generates. Stacking the rectangles realizes composition and putting them side by side realizes the tensor tangle. In the graph these rectangles are all the linear maps $H^{\otimes r}\to H^{\otimes s}$ for $H=L^2(D)$, by the path basis. In $\mathcal P(G)$ they are precisely the $G$-intertwiners, by bending with the scalar cup $m^*\eta$. In $\mathcal P$ they act on the relative tensor powers of $L^2(B)$ over $M$. One must retain the rectangles themselves, since their action on the central vectors alone need not be faithful.
+
+We record a consequence of this computation for planar subalgebras. All maps and subalgebras of planar algebras below respect the involution, the strings, the $2$ units and both closures. An intermediate planar algebra here means a family of subspaces between $2$ planar algebras with the same modulus, with all the planar operations restricted to them.
+
+\begin{thm}\label{interval}
+For $\mathbb C\subset D$ with factorial endpoints there is an inclusion preserving bijection
+\[
+ \{\mathcal P(G)\subset\mathcal Q\subset\mathcal P\}
+ \longleftrightarrow
+ \{\mathbb C\subset\mathcal A\subset\mathcal C_v\}
+\]
+where on the right we take unital $*$-subalgebras stable under the coaction and the action of the coefficients of $\mathcal T$. On positive boxes the correspondence is $\mathcal Q_{k,+}=D_k\mathbin{\Box}_G\mathcal A$.
+\end{thm}
+\begin{proof}
+Given $\mathcal A$, restrict every rectangular matrix of Theorem \ref{hom} on powers of $v$ to have entries in $\mathcal A$. The hypotheses give stability under adjoint, stacking and juxtaposition. Bending uses scalar matrices. The outside actions for the other shading and the projections at joins use just the multiplication and unit of $D$ and their adjoints. Hence we obtain a planar subalgebra, with the indicated positive spaces.
+
+Conversely, use the scalar splittings of the powers of $v$ as in Theorem \ref{recover}. Let $K_x^0\subset K_x$ be the columns obtained from $\mathcal Q$, by projecting to an occurrence of $x$. This is independent of the occurrence, since all the scalar maps between copies belong to $\mathcal P(G)$. Take
+\[
+ \mathcal A=\bigoplus_x H_x^*\otimes K_x^0\subset\mathcal C_v.
+\]
+It is stable under the coaction. The $3$ formulas in the proof of Theorem \ref{recover} use only planar operations and scalar splittings, proving stability under products, adjoints and the second action. Decomposing each power by the same splittings recovers precisely $\mathcal Q$ on columns and hence on all rectangular spaces. Adding and closing a string recovers the other shading. Conversely for a stable algebra every isotypic component is a sum of complete columns by matrix coefficient orthogonality. This proves that the constructions are inverse.
+\end{proof}
+
+There is a useful test for replacing all the coefficients by scalars at once. Put $G_v$ for the compact matrix quantum group whose polynomial algebra is generated by the coefficients of $v$. It acts faithfully on $D$. A character below is a unital $*$-homomorphism into $\mathbb C$ on the polynomial algebra in question. No normality or boundedness for the reduced norm is assumed.
+
+\begin{thm}\label{char}
+For the intermediate planar algebra corresponding to $\mathcal A$, the planar embeddings $\mathcal Q\to\mathcal P^\Gamma$ equal to the given inclusion on $\mathcal P(G)$ are in bijection with characters $\chi$ of $\mathcal A$ satisfying
+\[
+ \chi(a\triangleright c)=\varepsilon(a)\chi(c)
+ \qquad(a\in Pol(G_v),\ c\in\mathcal A).
+\]
+The embedding is entrywise evaluation by $\chi$ on the rectangles.
+\end{thm}
+\begin{proof}
+The equation makes the tensor product of Theorem \ref{hom} the ordinary tensor product after evaluation. Composition and adjoints are preserved by multiplicativity and the $*$-condition. This leaves all the scalar maps unchanged, including the cups and caps. We obtain a planar map to the graph by the special tangle calculation. It is injective, since closing $T^*T$ on the positive side gives the same scalar before and after the map and the trace is faithful.
+
+Conversely a planar embedding fixing the scalar maps gives realizations of the rectangles as ordinary matrices, respecting the scalar splittings. On a column $\xi\in K_x^0$ define $\chi(\xi_i)$ to be component $i$ of its image in $H_x$. This is well defined by the direct sum in the preceding proof. It is unital. Concatenation gives the product rule and bending the adjoint gives the $*$-rule. In the graph the insertion
+\[
+ (1_x\boxtimes\zeta\boxtimes1_{\bar x})U_x
+\]
+has entries $\delta_{ij}\chi(\zeta_l)$. Comparing with Theorem \ref{recover} proves the required invariance. Bending a rectangle into a column and back shows that the original embedding is entrywise evaluation.
+\end{proof}
+
+The embedding theorem of Jones and Penneys \cite{jp} uses the principal graph of a finite depth subfactor. For the infinite depth case see Chen \cite{ch}. For a prescribed graph the finite depth criterion of Grossman, Morrison, Penneys, Peters and Snyder \cite{gmpps} uses a module category with a compatible trace. With a single even vertex, the action of the even category on this vertex gives a fiber functor. Here we also prescribe the embedding of the scalar boxes.
+
+\begin{cor}\label{quotient}
+Given such a character, the map
+\[
+ j_\chi=(id\otimes\chi)\alpha:\mathcal A\to Pol(G_v)
+\]
+identifies $\mathcal A$ with $Pol(G_v/H)$ for a unique quantum subgroup $H\subset G_v$. The image of $\mathcal Q$ in the graph is precisely $\mathcal P(H)$.
+\end{cor}
+\begin{proof}
+The map intertwines the coactions. By the Yetter--Drinfeld formula it intertwines the dual action with $b\to\sum a_{(1)}bS(a_{(2)})$ for each $a$. Haar averaging gives $h j_\chi=\tau$ by ergodicity, hence injectivity. The closure inside the reduced algebra is therefore a coideal invariant under the dual action. Theorem 3.1 of Neshveyev and Yamashita \cite{ny} identifies it with $C(G_v/H)$ for a unique $H$. Spectral projections preserve the algebraic image and have finite dimensional ranges, so the equality holds on polynomial parts.
+
+A column for $x$ in the image is $x(1\otimes t)$ with $t\in H_x$ a scalar column, by applying the counit. Right $H$-invariance says $t\in Fix(x|_H)$. Evaluation at the counit is precisely $\chi$ on the original entries. Thus the image on columns, and by bending on rectangles, is the scalar theory for $H$.
+\end{proof}
+
+Equivalently, one can first recover $H$ from the image planar algebra by Theorem 4.2 of Tarrago and Wahl \cite{tw}. Indeed the image is connected in both shadings and spherical, by the graph partition function with weights $\mu^2$ on the vertices of either parity. Its scalar tensor maps include those of $G_v$, so Woronowicz duality \cite{wo2} gives $H\subset G_v$. Applying the column construction to the image then gives the same quotient algebra. These 2 arguments explain the relation between the coideal and planar descriptions.
+
+\section{Growth of the box dimensions}\label{comparisons}
+
+For a fixed finite dimensional inclusion and action of $G$ on it, the numbers $b_k$ of Section 5 are independent of $P$. They are positive since $Y$ contains the unit. We will compare $a_k$ and $b_k$ first at the level of exponential growth, and then by computing or estimating their quotient.
+
+For $x$ simple let $L_x$ be left multiplication by $x$ on $l^2(Irr(\mathcal T_A))$, in the basis of simple objects. Extend by additivity to all objects. Frobenius reciprocity gives $L_x^*=L_{\bar x}$. These operators are bounded. Indeed, writing $N_{xy}^z=[x\otimes_A y:z]$, we have
+\[
+ \sum_z N_{xy}^z d_z=d_xd_y,\qquad
+ \sum_y N_{xy}^z d_y=d_xd_z.
+\]
+Thus $\|L_x\|\leq d_x$ by the weighted Schur test. The vector state $\tau_0$ at the unit is a faithful trace on the von Neumann algebra generated by these operators. Traciality follows from $N_{xy}^A=\delta_{\bar x,y}$ and faithfulness from cyclicity for the commuting right multiplications, bounded by the same argument.
+
+\begin{prop}\label{generalrate}
+Let $\mathcal G$ be the principal graph of $X\subset B$ and put $L=L_Y$. Then $b_k\leq a_k\leq n^k$ and
+\[
+ \lambda=\lim_k b_k^{1/k}=\|L\|,\qquad
+ \gamma=\lim_k a_k^{1/k}=\|\mathcal G\|^2
+\]
+with $1\leq\lambda\leq\gamma\leq n$. For $A=\mathbb C$ we have $\lambda=\|\chi_v\|$ in the reduced quantum group algebra.
+\end{prop}
+\begin{proof}
+The inequalities follow from Theorem \ref{relmult} and multiplicativity of dimension. We have $f_k(x)=\tau_0(L_x^* L^k)$, and in particular $b_k=\tau_0(L^k)$. The operator $L$ is self-adjoint. Since $L-I$ is a symmetric matrix with entries $\geq0$, its norm is the top of its spectrum, by replacing vectors with their absolute values. Thus the spectrum of $L$ lies in $[2-\lambda,\lambda]$ and has $\lambda$ in its support for $\tau_0$. This gives the first limit and also $b_{k+1}/b_k\to\lambda$ by concentration at the upper endpoint. In the scalar case $b_k=h(\chi_v^k)$ and even moments give the character norm by faithfulness.
+
+The number $a_k$ counts walks of length $2k$ from the root back to itself. Indeed decompose the alternating word of length $k$ into simple bimodules and sum the squares of the multiplicities. On any finite connected subgraph containing the root, the even return numbers have $k$-th root converging to the square of its norm by Perron--Frobenius. These norms are bounded by $\sqrt n$ and exhaust the norm by finite support approximation. The reverse bound follows by taking the norm of the $2k$-th power on the whole graph.
+\end{proof}
+
+We use the least $k$ with $f_k(x)>0$ as the length $|x|$ of $x$. Since $Y$ contains the unit, $f_k(x)>0$ for every $k\geq |x|$.
+
+\begin{thm}\label{separation}
+If $x\ne A$ is simple of length $l$, then
+\[
+ \liminf_k\frac{a_k}{b_k}\ \geq\ 1+\lambda^{-l} f_l(x)m_A(x).
+\]
+In particular equality of the planar algebras in Theorem \ref{exact} is equivalent to $\liminf_k a_k/b_k=1$. Moreover
+\[
+ \liminf_k\left(\sum_{|x|\leq k} m_A(x)^2\right)^{1/k}
+ \geq(\gamma/\lambda)^2
+\]
+for every semidual action in the construction.
+\end{thm}
+\begin{proof}
+For $k\geq l$ the unit summands of $Y^{\otimes_A(k-l)}$ give $f_k(x)\geq b_{k-l}f_l(x)$. Retain the unit and $x$ in Theorem \ref{relmult} and apply the ratio limit above. For the other assertion use
+\[
+ a_k^2\leq\left(\sum_x f_k(x)^2\right)\left(\sum_{|x|\leq k}m_A(x)^2\right)
+ =b_{2k}\sum_{|x|\leq k}m_A(x)^2.
+\]
+Here the sum of squares is $\|L^k\delta_A\|^2$ by self-duality of $Y$. Taking roots proves the result.
+\end{proof}
+
+Consequently subexponential growth of these sums suffices for equality of the 2 rates. At the maximal value of the scalar rate we have a more precise comparison.
+
+\begin{thm}\label{fullrate}
+Put $D_*=\sum_x d_x m_A(x)$, allowing infinity.
+\begin{enumerate}
+\item If $D_*<\infty$ then $a_k/b_k$ is bounded and $\gamma=\lambda$.
+\item If $\lambda=n$ then $\gamma=n$ and
+\[
+ \lim_{k\to\infty}\frac{a_k}{b_k}=D_*.
+\]
+In this case boundedness of the quotient is equivalent to finite support of $m_A$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For even $k$, positivity and traciality give $f_k(x)\leq d_x b_k$. Thus $a_k\leq D_* b_k$ when $D_*<\infty$. For odd $k$ we have
+\[
+ f_k(x)=\tau_0(L_x^*L L^{k-1})\leq\|L_x^*L\|b_{k-1}\leq nd_x b_{k-1}.
+\]
+Here $b_{k-1}\leq b_k$ by the unit summand. Also $d_x\geq1$ since $x\otimes_A\bar x$ contains the unit.
+
+Suppose $\lambda=n$. Put $L_+=\max(L,0)$ by functional calculus and consider the states
+\[
+ \varphi_k(T)=\frac{\tau_0(T L_+^k)}{\tau_0(L_+^k)}.
+\]
+By the support computation in Proposition \ref{generalrate}, $\varphi_k(L^l)\to n^l$ for every fixed $l$ and $\tau_0(L_+^k)/b_k\to1$. Indeed the mass below $n-\epsilon$ on the positive axis is dominated after taking powers by the mass above $n-\epsilon/2$, for $0<\epsilon<n$. The negative part has norm strictly smaller than $n$.
+
+For a simple $x$ choose $l$ with $f_l(x)>0$. Decomposition of $Y^{\otimes_A l}$ gives
+\[
+ n^l-Re\,\varphi_k(L^l)
+ =\sum_y f_l(y)\big(d_y-Re\,\varphi_k(L_y)\big).
+\]
+Each summand is $\geq0$ since $\|L_y\|\leq d_y$. Hence $\varphi_k(L_x)\to d_x$. Removing the negligible negative part gives $f_k(x)/b_k\to d_x$. Since $nb_{k-1}/b_k\to1$, the above bounds give domination by a constant times $d_x$. In fact, for $D_*<\infty$ the sum against $m_A(x)$ is finite, since $d_x\geq1$ and the multiplicities are integers. For $D_*=\infty$ finite partial sums give $\liminf_k a_k/b_k=\infty$.
+\end{proof}
+
+For $A=\mathbb C$ the number $D_*$ is the vector space dimension of $\mathcal C_v$ in Theorem \ref{recover}. For a classical compact group the character takes the value $n$ at the identity, so the second assertion applies in this scalar case.
+
+A further distinction at the upper endpoint involves finite depth. We record it for any subfactor in our construction. Let $T$ be adjacency on the principal graph divided by $\sqrt n$, so that $\|T\|\leq1$.
+
+\begin{prop}\label{depth}
+The sequence $a_k/n^k$ decreases in the weak sense to a limit. This limit is strictly positive exactly at finite depth.
+\end{prop}
+\begin{proof}
+These are the moments at the root of the positive contraction $T^2$, hence converge to the mass at 1. The right dimensions of the simple bimodules obey the adjacency equations with multipliers 1 and $n$, the right dimensions of the inclusion bimodule and its conjugate. Multiplying the odd dimensions by $\sqrt n$ gives a positive vector $d$ with $Td=d$ pointwise. At finite depth this gives a positive mass at 1.
+
+Conversely, positive mass gives an eigenvector at 1 for $T$ by bipartiteness, and taking absolute values gives a positive eigenvector $f$ by the norm bound and connectedness. Then $d/f$ is positive harmonic for the Markov chain with transition probabilities $T_{ij}f_j/f_i$. This chain is irreducible with finite invariant measure $f_i^2$, hence recurrent. Stopping at the first visit to any given vertex and applying Fatou's lemma in both directions shows that $d/f$ is constant. Thus $d$ is square summable.
+
+The left dimensions, divided by $\sqrt n$ on the odd side, work as well. The product of left and right dimensions at any vertex is at least 1 by tensoring with its conjugate and retaining the unit. Cauchy--Schwarz now gives finitely many vertices.
+\end{proof}
+
+Maximal exponential growth and finite depth are separate conditions. We will obtain infinite depth at this rate in Section 11.
+
+\section{Reconstruction and existence}
+
+We first give the converse to the fixed point construction when the bottom algebra is scalar. Let $G$ act faithfully on $D$, preserving the canonical trace and satisfying $Z(D)\cap D^G=\mathbb C$. The representation $v$ on $D$ generates $Rep(G)$, and $\mathcal P(G)$ is the scalar planar algebra of \cite{coaction}. Write $N=\dim D$. A realization of $M\subset B$ includes the identifications of the 2 factors with the fixed point inclusion. Isomorphisms of realizations are equivariant trace preserving isomorphisms inducing the identity under these identifications.
+
+\begin{thm}\label{extension}
+Let $M\subset B$ be a subfactor of index $N$. The tracial semidual realizations
+\[
+ M=P^G,\qquad B=D\mathbin{\Box}_G P
+\]
+up to isomorphism are in bijection with the planar embeddings $\mathcal P(G)\to\mathcal P(M\subset B)$. The realization is minimal precisely when the embedding is onto.
+\end{thm}
+\begin{proof}
+A realization gives the embedding by Theorem \ref{exact}. Conversely let an embedding be given. Take the rectangles with $2r$ points below and $2s$ points above as in the special tangle construction of Tarrago and Wahl \cite{tw}. On the scalar side these are the intertwiners $v^{\otimes r}\to v^{\otimes s}$. On the subfactor side they act from $L^2(B)^{\otimes_M r}$ to $L^2(B)^{\otimes_M s}$. Stacking, reflection and horizontal juxtaposition are preserved. Restrict to right bounded vectors, so that the latter powers are the finite Hilbert $M$-modules $B^{\otimes_M r}$ for the scalar product given by the trace expectation $E:B\to M$. Indeed $B$ has a finite orthonormal basis over $M$ by Pimsner and Popa \cite{pp}. In basis coordinates right boundedness means that all entries belong to $M$.
+
+Splitting the images of the scalar projections and taking sums now gives a unitary tensor functor
+\[
+ F:Rep(G)\to Corr(M),\qquad
+ F(D,m_D,\eta_D)=(B,m_B,\eta_B).
+\]
+Here the unit is the cup divided by $N^{1/4}$, and multiplication contracts the middle 2 of 4 strings with factor $N^{1/4}$, by the normalization in Theorem \ref{planar}. Thus the assertion on the multiplication and unit is part of preservation of the planar operations. The tensor maps on powers are the identifications by concatenation. Their restrictions to summands give the tensor maps on the completion under projections.
+
+By Theorem 2.2 of Neshveyev \cite{nes}, $F$ is the spectral functor of a reduced action on a unital $C^*$-algebra $P_0$ with fixed algebra $M$. Write $\Phi$ for its Haar expectation and put $\varphi=\tau_M\Phi$. In the spectral realization the tensor maps multiply entries, so the identification
+\[
+ j:B\longrightarrow D\mathbin{\Box}_G P_0
+\]
+preserves products and the unit, with $j(a)=1\otimes a$ on $M$. Since left multiplication by $b$ has adjoint left multiplication by $b^*$ on both sides, $j$ preserves the involution as well. Taking the adjoint of the unit gives $(\tau_D\otimes id)j=E$.
+
+The point that requires verification here is traciality on $P_0$. Let $x$ be an irreducible summand of $v$ on a space of dimension $d$. For $\xi,\zeta\in F(x)$, Haar orthogonality gives
+\[
+ \varphi(\zeta_j^*\xi_i)=\frac{\delta_{ij}}{d}\sum_a\varphi(\zeta_a^*\xi_a),\qquad
+ \varphi(\xi_i\zeta_j^*)=\frac{\delta_{ij}}{d}\sum_a\varphi(\xi_a\zeta_a^*).
+\]
+Both sums can be computed inside $j(B)$. Indeed choose one isometry $x\to v$ and denote by $d_a$ the images of the basis vectors in $L^2(D)$. Then $X=\sum_a d_a\otimes\xi_a$ and $Z=\sum_a d_a\otimes\zeta_a$ belong to $j(B)$. The sums are the values of $\tau_D\otimes\varphi$ on $Z^*X$ and $XZ^*$ by orthonormality and traciality on $D$. They agree since this state restricts to $\tau_B$ on $j(B)$.
+
+Against adjoints of columns of inequivalent irreducibles both orders give zero by Haar orthogonality. Thus all entries of $j(B)$ belong to the centralizer of $\varphi$. Their products span the polynomial algebra, since tensor maps are onto, every irreducible occurs in a power of $v$, and the entries of spectral columns span. This proves traciality.
+
+Pass to $P=\pi_\varphi(P_0)''$. The action extends normally by the unitary $a\otimes b\to\alpha(b)(a\otimes1)$ on the 2 trace spaces, isometric by invariance and onto by the density condition. The copy of $M$ is faithful and normal by trace preservation. Normality of Haar averaging gives $P^G=M$.
+
+Take a right orthonormal basis of $B$ over $M$ with $N$ elements. Their columns under $j$ give a square matrix $V$ satisfying $V^*V=1$, hence $VV^*=1$ by finiteness. It is an eigenmatrix for $v$. Every covariant column in the completion belongs to $VM^N$, so the equalizer is still exactly $j(B)$. Ordered products give eigenmatrices $W$ for tensor powers. For an irreducible summand with isometry $s$ the projection $W^*ss^*W$ is over $M$ and has unnormalized trace equal to the rank of $s$. Choose a rectangular matrix $q$ over $M$ with $qq^*=W^*ss^*W$ and $q^*q=1$. Then $s^*Wq$ is a unitary eigenmatrix. This proves semiduality and also shows that completion introduces no new columns in any summand.
+
+Finally the given embedding is recovered on all rectangles by construction. In the reverse direction the functor on powers, including the identification at $v$, recovers the original spectral functor on bounded columns. The natural unitary on powers is the ordered product map of Proposition \ref{spectral}, and it restricts to the specified summands. Neshveyev's uniqueness on the reduced spectral algebra and trace completion give an equivariant isomorphism respecting $j$. Equivalently the entries at $v$ generate and all their products and Haar averages are prescribed by these maps. The last assertion follows from Corollary \ref{invisible}.
+\end{proof}
+
+The proof separates 2 reconstruction problems. An embedding into the graph of $D$ gives a quantum group by Tarrago and Wahl. An embedding out of its scalar planar algebra gives an action on a tracial algebra over a specified factor. These embeddings can be composed, as we will see below.
+
+We return to an arbitrary compact quantum group $G$. There are 3 different requirements one can impose on a semidual action. We can prescribe the fixed factor $M$, require in addition that $P$ be a factor, and prescribe the multiplicities $m(v)$. The last requirement includes minimality as a special case. For $M=R$ the subfactors of Theorem \ref{tower} are hyperfinite, since hyperfiniteness passes both ways at finite index. This says nothing about hyperfiniteness of $P$.
+
+In the cocycle formulation of \cite{hyper}, without strict outerness we must check the trace. We give the test in the crossed product. Put $K=G^{\mathrm{cop}}$, with the same algebra and the opposite coproduct. Flipping the legs of a left $G$-action gives a right $K$-action. The irreducibles of $K$ are the matrices $v^*$ for $v$ irreducible over $G$. In this section $\widehat\Delta$ denotes the coproduct of $\widehat K$.
+
+\begin{defn}
+A normalized cocycle action of $\widehat K$ on $M$ consists of a unital normal injective $*$-homomorphism $\beta:M\to M\,\overline\otimes\,l^\infty(\widehat K)$ and a unitary $w$ over $M$ with $2$ dual legs, satisfying
+\[
+ \begin{split}
+ (\beta\otimes id)\beta&=Ad(w)(id\otimes\widehat\Delta)\beta,\\
+ (w\otimes1)(id\otimes\widehat\Delta\otimes id)w
+ &=(\beta\otimes id\otimes id)(w)(id\otimes id\otimes\widehat\Delta)w,
+ \end{split}
+\]
+with $\beta_1=id$ and the blocks of $w$ involving the trivial representation equal to $1$.
+\end{defn}
+
+We spell out the crossed product, using the regular unitaries of Masuda and Tomatsu \cite{mto}, as in \cite{hyper}. For the algebraic background on Hopf algebra extensions see Andruskiewitsch and Devoto \cite{ad}. Put $L=l^\infty(\widehat K)$ and write $W\in L^\infty(K)\,\overline\otimes\, L$ for the right regular unitary, with blocks $\pi\in Irr(K)$. Thus
+\[
+ \widehat\Delta(a)=W(a\otimes1)W^*,\qquad
+ (id\otimes\widehat\Delta)W=W_{12}W_{13}.
+\]
+Inside $M\,\overline\otimes\, B(L^2(K))$ take the von Neumann algebra generated by $\iota(x)=\beta(x)$ for $x\in M$ and the entries of all the blocks $U^\pi$ of $U=wW_{23}$. We have
+\[
+ \begin{split}
+ U(\iota(x)\otimes1)U^*&=(\iota\otimes id)\beta(x),\\
+ U_{123}U_{124}&=(\iota\otimes id\otimes id)(w)(id\otimes id\otimes\widehat\Delta)(U).
+ \end{split}
+\]
+Indeed the first formula follows from the first cocycle identity. For the second, moving $W_{23}$ past $w_{124}$ gives
+\[
+ U_{123}U_{124}=w_{123}(id\otimes\widehat\Delta\otimes id)(w)W_{23}W_{24},
+\]
+and the second cocycle identity gives the result.
+
+The linear span of the $\iota(x)U^\pi_{ij}$ is therefore an algebra. To check adjoints, count the crossed product as one leg and put $w'=(\iota\otimes id\otimes id)(w)_{\bar\pi,\pi}$. With $t=\sum_i\bar e_i\otimes e_i$ the invariant vector of $\bar\pi\otimes\pi$, the product formula gives
+\[
+ (1\otimes t^*){w'}^*U^{\bar\pi}_{12}
+ =(1\otimes t^*)(U^\pi_{13})^*.
+\]
+Indeed, on the trivial summand the coproduct of $U$ acts as 1, by normalization. Thus multiplying the product formula on the left by $(1\otimes t^*){w'}^*$ and on the right by $(U^\pi_{13})^*$ gives the equality. Evaluation on $\bar e_i\otimes e_j$ gives $(U^\pi_{ji})^*$ on the right, and a linear combination of entries of $U^{\bar\pi}$ over $\iota(M)$ on the left.
+
+The unitary $\widetilde W\in L'\,\overline\otimes\, L^\infty(K)$ of \cite[Section 2.5]{mto} satisfies $\widetilde W_{13}W_{12}\widetilde W_{13}^*=W_{12}W_{32}$. Thus $\gamma=Ad(1\otimes\widetilde W)(\,\cdot\,\otimes1)$ fixes $\iota(M)$ and, since it leaves the first 2 legs of $w$ fixed, we have
+\[
+ \gamma(U^\pi_{ij})=\sum_k U^\pi_{ik}\otimes\pi_{kj}.
+\]
+This gives a right action of $K$. Its Haar expectation $E$ kills all the above terms with $\pi\ne1$, so the fixed algebra is precisely $\iota(M)$. We now identify $M$ with its image. On the block $\pi=v^*$ exchanging legs gives a left $G$-action with eigenmatrix $V=(U^\pi)^*$. Thus $\lambda_v$ is the block of $\beta$ with the matrix leg written first.
+
+\begin{thm}\label{coc}
+A tracial semidual action over a given factor $M$, with prescribed multiplicities $m(v)$, exists if and only if there is a normalized cocycle action of $\widehat K$ on $M$ satisfying the following tests for each irreducible $v$.
+\begin{enumerate}
+\item In the crossed product, for all $a,b$ and $x\in M$ we have
+\[
+ \tau_M\left(\sum_i V_{ia}xV_{ib}^*\right)=\delta_{ab}\tau_M(x)
+\]
+where the expression inside the trace is fixed.
+\item The column intertwiner space $\{b\in M^{\dim v}\mid \lambda_v(x)b=bx,\ x\in M\}$ has dimension $m(v)$.
+\end{enumerate}
+To require factoriality of the crossed product one adds the scalar fixed space condition of Proposition \ref{cen}.
+\end{thm}
+\begin{proof}
+We recall why the passage to a cocycle does not require minimality here. Choose eigenmatrices for the irreducibles, taking $V_1=1$, and put $U_v=V_v^*$ in right action notation. On the product of the blocks put
+\[
+ \beta(x)=U(x\otimes1)U^*,\qquad
+ w=U_{12}U_{13}(id\otimes\widehat\Delta)(U^*).
+\]
+The right eigenmatrix identity cancels the group entries in both formulas, so the first legs belong to $M$. Multiplying out gives the identities of the definition, using coassociativity in the second one.
+
+The algebraic identification with the twisted crossed product sends its implementing coefficients to these entries. Indeed their products are given by $U_{12}U_{13}=w(id\otimes\widehat\Delta)(U)$, and passing an element of $M$ through them uses $\beta$. The linear spans over $M$ are the spectral subspaces by Proposition \ref{spectral}, or its adjoint in the right convention. Haar orthogonality gives the same expectation on both sides, faithful in the reduced construction, so the identification extends in the representation of $\tau_M E$. Conversely the implementing matrices always give semiduality for the dual action. This is the eigenmatrix argument in \cite{hyper} with the eigenmatrices assumed from the start.
+
+Put $\varphi=\tau_M E$. Its centralizer contains $M$ by bimodularity. For a block of size $d$ Haar orthogonality gives
+\[
+ \begin{split}
+ \varphi(V_{ia}xV_{jb}^*)&=\frac{\delta_{ij}}{d}\,
+ \tau_M\left(\sum_k V_{ka}xV_{kb}^*\right),\\
+ \varphi(xV_{jb}^*V_{ia})&=\frac{\delta_{ij}}{d}\,\delta_{ab}\tau_M(x).
+ \end{split}
+\]
+The first sum is fixed since $\bar v$ is unitary. With inequivalent blocks both expressions are zero. The elements $xV_{jb}^*$ span the polynomial algebra as the block varies. Thus the first test puts every coefficient in the centralizer, which is exactly traciality. Proposition \ref{multiplicity} gives the second test and Proposition \ref{cen} gives the last assertion.
+\end{proof}
+
+In the minimal case strict outerness implies the trace condition by \cite{hyper}. If no multiplicities or factoriality are prescribed the coproduct example works for every $G$ and $M$. It gives a factor for every $G$ with factorial $L^\infty(G)$.
+
+There is also a way of obtaining intermediate multiplicities directly from the minimal actions already available. Let $H\subset G$ be a compact quantum subgroup, given on the polynomial algebras by $\pi$. Write $\delta=(id\otimes\pi)\Delta$ for right translation by $H$. This is understood as a normal action into the tensor product with $L^\infty(H)$, by the Haar preserving extension from polynomial elements. No normal extension of $\pi$ is needed.
+
+\begin{thm}\label{induced}
+Suppose $H$ acts minimally on $Q$ with $Q^H=M$. On
+\[
+ P=L^\infty(G)\mathbin{\Box}_H Q
+\]
+left comultiplication gives a tracial semidual $G$-action with fixed points $M$. Its relative commutant is $L^\infty(G/H)\otimes1$, with $m(v)=\dim Fix(v|_H)$. For every finite dimensional $G$-algebra $D$ we have
+\[
+ D\mathbin{\Box}_G P\simeq D\mathbin{\Box}_H Q
+\]
+naturally for equivariant inclusions.
+\end{thm}
+\begin{proof}
+The equalizer in the definition of $P$ uses $\delta$ on the first leg. Left comultiplication preserves it and is trace preserving. A spectral column for $v$ in $L^\infty(G)\,\overline\otimes\,Q$ has the form $v(1\otimes y)$, since multiplying by $v^*$ leaves a fixed column. Membership in $P$ says exactly $y\in F_H(v|_H)$. For the trivial representation this gives $M$. Taking all the columns of a unitary eigenmatrix for $v|_H$ gives a unitary eigenmatrix for $v$.
+
+Commuting with $1\otimes M$ leaves $L^\infty(G)\otimes1$ in the ambient tensor product, by minimality on $Q$. Intersecting with $P$ gives the quotient algebra and the column computation gives the multiplicities. Finally the map on the finite dimensional side is $\beta_D\otimes id$ from the $H$-equalizer to the $G$-equalizer. It is onto by the same column computation and is a trace preserving $*$-homomorphism.
+\end{proof}
+
+Thus any positive answer to the minimal existence problem for $H$ supplies a specific spectrum over $R$ for $G$. On $L^\infty(G/H)$ the dual action is $c\to v(1\otimes c)v^*$ in matrix form, by cancellation of the eigenmatrix on the $Q$-leg. Factoriality of $P$ is consequently equivalent to $L^\infty(G/H)\cap Z(L^\infty(G))=\mathbb C$. At $G=S_N^+$, $N\geq5$, it is automatic by \cite{integer}.
+
+We can now prove Theorem D from the introduction. We require that the composition of the 2 embeddings be the original inclusion of $\mathcal P(G)$ in the graph.
+
+\begin{thm}\label{indcriterion}
+Under the hypotheses of Theorem \ref{extension}, a semidual realization is induced from a minimal subgroup action if and only if its planar algebra embeds into $\mathcal P^\Gamma$ over $\mathcal P(G)$. Given such an embedding, its image determines the subgroup, and the original inclusion determines the minimal realization with the resulting identification of the boxes.
+\end{thm}
+\begin{proof}
+For induction from $H$ the identification in Theorem \ref{induced} is natural for all scalar intertwiners of $G$. Thus the scalar maps for $G$ become those same maps for $H$ and the image is $\mathcal P(H)$. The associated character on $Pol(G/H)$ is the counit, invariant under the adjoint action.
+
+Conversely, apply Theorem \ref{char} and Corollary \ref{quotient} with $\mathcal A=\mathcal C$. The image is $\mathcal P(H)$ for $H\subset G$. Its negative zero-box space is scalar, so $Z(D)\cap D^H=\mathbb C$, and the action of $H$ is faithful by restriction of the generators. Apply Theorem \ref{extension} to the inverse isomorphism $\mathcal P(H)\to\mathcal P(M\subset B)$. This gives a minimal $H$-action over $M$. Inducing back to $G$ gives the prescribed embedding of $\mathcal P(G)$, so uniqueness in Theorem \ref{extension} identifies the actions.
+\end{proof}
+
+In particular the test for induction uses the polynomial algebra of coefficients with its dual action. The trace completion of a quotient need not admit the counit. The algebra of the inducing action is a factor by minimality, whereas factoriality after induction is the separate center test above.
+
+Let us give an application to the free products of planar algebras of Bisch and Jones \cite{bj}, in the form developed by Tarrago and Wahl \cite{tw}. Start with 2 faithful centrally ergodic actions on $D_1,D_2$, preserving their canonical traces, and denote their scalar planar algebras by $\mathcal S_1,\mathcal S_2$. In this paragraph the subscripts label 2 independent algebras. Let $G$ be the free wreath product in the order specified by
+\[
+ \mathcal P(G)=\mathcal S_1*\mathcal S_2
+   \ \subset\ \mathcal P^{\Gamma(D_1\otimes D_2)}.
+\]
+We use Definition 7.5 of \cite{tw}. For $D_1=\mathbb C^d$ this is the usual free wreath product by the quantum permutation action on the first algebra, by Theorem 7.3 there.
+
+\begin{prop}\label{wreath}
+Let $\mathcal S_i\subset\mathcal Q_i$ be $2$ embeddings into spherical subfactor planar algebras, with the same moduli on the corresponding sides. Suppose $\mathcal Q_1*\mathcal Q_2$ is realized by a subfactor $M\subset B$. Then there is a semidual $G$-realization of this inclusion. Write $a^i_k,b^i_k$ for the positive box dimensions of $\mathcal Q_i,\mathcal S_i$, and $a_k,b_k$ for those of the corresponding free products. If $r\geq2$ and $a^i_k=b^i_k$ for $k<r$ on both sides, then $a_k=b_k$ for $k<r$ and
+\[
+ a_r-b_r=(b^2_1)^r(a^1_r-b^1_r)+(b^1_1)^r(a^2_r-b^2_r).
+\]
+In particular for irreducible inputs the first excess dimensions add.
+\end{prop}
+\begin{proof}
+The free product is spanned inside the tensor product by pairs of tangles which can be drawn together with disjoint strings and boxes of the 2 colors, with the prescribed interlacing on the outside. Thus applying the 2 embeddings gives an inclusion of the free products. This is also immediate from the generators in Proposition 6.10 of \cite{tw}. Apply Theorem \ref{extension} to this inclusion. A realization of the spherical product always exists by the construction of Guionnet, Jones and Shlyakhtenko \cite{gjs}, with no prescribed bottom factor.
+
+For a dimension sequence $d_k$ put $B_d(z)=1-(1+\sum_{k\geq1}d_kz^k)^{-1}$ and write $B_d(k)$ for its coefficients. These count the orthogonal complements of concatenations of shorter boxes, by the Boolean decomposition of Tarrago and Wahl. By Theorem 9.6 of \cite{tw}, using the Boolean cumulant formula of Belinschi and Nica \cite{bnica},
+\[
+ B_a(k)=\sum_{\pi\in NC(k)}
+  \prod_{V\in\pi}B_{a^1}(|V|)\prod_{W\in K(\pi)}B_{a^2}(|W|),
+\]
+where $K$ is the Kreweras complement, and likewise for $b$. The change $d_k\to B_d(k)$ is triangular with diagonal 1. In degree $r$ the only terms which can change are the one-block and the singleton partitions, exchanged by $K$. This gives the formula.
+\end{proof}
+
+For clarity, here is one term in degree 4. We put the points of the first factor on the filled vertices and those of the second factor on the open ones. The largest partition of the open vertices compatible with the indicated partition of the filled ones gives the complement.
+\[
+\begin{tikzpicture}[x=.87cm,y=.75cm,baseline=0pt,thick]
+\draw (0,0) ..controls (0,2.35) and (4,2.35).. (4,0);
+\draw (1,0) ..controls (1,1.25) and (3,1.25).. (3,0);
+\draw (5,0) ..controls (5,1.25) and (7,1.25).. (7,0);
+\foreach \x/\num in {0/1,2/2,4/3,6/4}{
+ \fill (\x,0) circle(2.1pt); \node at (\x,-.44) {$\num$};
+ \draw[fill=white] (\x+1,0) circle(2.1pt); \node at (\x+1,-.44) {$\bar{\num}$};}
+\node[anchor=west] at (8,1.19) {$\pi=(13)(2)(4)$};
+\node[anchor=west] at (8,.32) {$K(\pi)=(12)(34)$};
+\end{tikzpicture}
+\]
+This term contributes $B_{a^1}(2)B_{a^1}(1)^2 B_{a^2}(2)^2$. It cannot detect a change appearing for the first time in degree 4. In contrast, the one-block partition leaves 4 singletons on the other side, explaining the powers in Proposition \ref{wreath}.
+
+For example, take $S_d\subset S_d^+$ and $S_e\subset S_e^+$ on the 2 sets, with $d,e\geq4$. The scalar dimensions of each free permutation action are $1,2,5,14$ in degrees 1 through 4. For the classical permutation action they are $1,2,5,15$, by counting orbits of tuples. The extra partition is the crossing. Thus for the 2 free products we get
+\[
+ \begin{array}{c|rrrr}
+ k&1&2&3&4\\ \hline
+ \mathcal P(S_d^+)*\mathcal P(S_e^+)&1&3&12&55\\
+ \mathcal P(S_d)*\mathcal P(S_e)&1&3&12&57
+ \end{array}
+\]
+by the preceding formula. In particular at the first new degree there are 2 extra boxes, although the 2 crossings belong to different factors. In this example the product embedding is already inside the graph and the resulting action is induced, by Theorem \ref{indcriterion}. In general Proposition \ref{wreath} only needs the embeddings of the scalar parts.
+
+\begin{question}
+For a given compact quantum group $G$, which functions
+\[
+ m:Irr(G)\longrightarrow\mathbb N\cup\{0\},\qquad
+ m(1)=1,\quad m(v)\leq\dim v
+\]
+occur for a tracial semidual action on a factor with fixed points $R$?
+\end{question}
+
+The upper bounds are only necessary conditions. Even for a group dual the support has to be a normal subgroup. For $G=S_N^+$, $N\geq5$, if the inclusion associated to $\mathbb C^N$ is an extremal subfactor, we will see in Theorem \ref{annular} that $m(v_1)\leq m(v_2)\leq\ldots$ in the usual ordering of the irreducibles. Theorem \ref{coc} gives equations on $R$, and Theorem \ref{induced} supplies solutions from quantum subgroups. The case $m(v)=0$ for all nontrivial $v$ is the minimal existence question of \cite{hyper}.
+
+There is also a realization problem in which one keeps all the operations. In the terminology of Neshveyev and Yamashita \cite{ny} one has a tensor functor out of $Rep(G)$, and one wants a realization of its target by finite $R$-bimodules with the required dimensions and trace.
+
+\begin{question}
+Which ergodic tracial braided commutative Yetter--Drinfeld algebras occur as $(P^G)'\cap P$ with the $2$ actions of Section $1$, for $P^G=R$ and $P$ a factor?
+\end{question}
+
+Proposition \ref{cen} gives the fixed space obstruction. In the quantum permutation case with factorial upper endpoint this question includes the problem of realizing the corresponding standard invariant in $R$. The reconstruction of the invariant and its realization over a prescribed factor are therefore separate parts of the problem.
+
+\section{Projective quantum groups}\label{TL}
+
+We now take $G=Aut^+(D)$, the universal quantum group of Wang \cite{wang} preserving the canonical trace of $D$. At $D=\mathbb C^N$ we have $S_N^+$. For a matrix algebra the relevant group is the projective one. Recall that $PG$ for a matrix quantum group with fundamental representation $u$ is defined by the Hopf $*$-algebra generated by the coefficients of $u\otimes\bar u$. For the free quantum groups of Wang \cite{free} we have
+\[
+ Aut^+(M_l(\mathbb C))=PO_l^+=PU_l^+.
+\]
+See \cite{generic} and Gromada \cite{grom}. Let us recall the argument, which explains as well the role of Temperley--Lieb in this question.
+
+\begin{thm}\label{threeTL}
+Let $D$ have dimension $N\geq4$ and let $v$ be the fundamental representation of $Aut^+(D)$ on $L^2(D)$. The intertwiners of the powers of $v$ are generated by multiplication, unit and their adjoints. The simple objects $v_0=1,v_1,v_2,\ldots$ satisfy
+\[
+ v=1+v_1,\qquad v\otimes v_j=v_{j-1}+2v_j+v_{j+1}\qquad(j\geq1).
+\]
+The scalar planar algebra is Temperley--Lieb of modulus $\sqrt N$. For $D=M_l(\mathbb C)$ the representation $v$ is both $u\otimes u$ on $O_l^+$ and $u\otimes\bar u$ on $U_l^+$, viewed on their common projective version.
+\end{thm}
+\begin{proof}
+The presentation and the fusion rules are those of \cite{generic,fuss}. In fact the canonical trace gives $mm^*=N\,id$ and $\eta^*\eta=1$, and the Frobenius relations give the even Temperley--Lieb category by pairing consecutive strings. The normalization of Section 3 gives the stated modulus. In the permutation case pairing consecutive strings gives the usual noncrossing partition calculus.
+
+For matrices the conjugation action is $T\to u(T\otimes1)u^*$. On the basis $\sqrt l\, e_{ij}$ it has matrix $u\otimes\bar u$. For $O_l^+$ the tensor powers are $u^{\otimes 2k}$ and the intertwiners are the noncrossing pairings by \cite{orth}. For $U_l^+$ the words are alternating. On bending the input to the output, the conjugate of an alternating word of even length is the same alternating word, since the order is reversed. Every noncrossing pairing joins opposite parities, hence opposite colors, so the colored pairing rule of \cite{unitary} gives exactly the same maps.
+
+The unit inserts $l^{-1/2}\sum_i e_i\otimes\bar e_i$ and multiplication contracts the middle 2 indices with factor $\sqrt l$. Together with their adjoints these give all the adjacent cups and caps. Removing an interval pair successively gives every pairing. Thus both conjugation actions have exactly the intertwiners of the universal action. This gives the asserted equality of the faithful images by Woronowicz duality \cite{wo2}.
+\end{proof}
+
+For example, the 2 noncrossing pairings on 4 points give the 2 invariant vectors in $v^{\otimes2}$. The first is made from 2 units, and the second from $m^*\eta$.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=-2pt,thick]
+\foreach \x in {0,.64,1.28,1.92,5,5.64,6.28,6.92}{\fill (\x,0) circle(1.5pt);}
+\draw (0,0) arc(180:360:.32); \draw (1.28,0) arc(180:360:.32);
+\draw (5,0) arc(180:360:.96); \draw (5.64,0) arc(180:360:.32);
+\foreach \x in {0,1.28,5,6.28}{
+ \draw[thin] (\x,.13)--(\x,.22)--(\x+.64,.22)--(\x+.64,.13);
+ \node at (\x+.32,.48) {$v$};}
+\node at (.96,-1.37) {$\displaystyle \frac1l\sum_{i,j}e_{ii}'\otimes e_{jj}'$};
+\node at (5.96,-1.37) {$\displaystyle\sum_{i,j} e_{ij}'\otimes e_{ji}'$};
+\end{tikzpicture}
+\]
+Here $e_{ij}'=\sqrt l\, e_{ij}$. The arcs specify the contractions, with the normalization of the associated vectors given below each picture.
+
+\begin{thm}\label{universal}
+For $G=Aut^+(D)$, $N=\dim D\geq4$, every subfactor of index $N$ has a unique tracial semidual realization over the given inclusion. Its standard invariant determines $C$ with both actions, and conversely. Every planar embedding of its invariant in the graph of $\mathbb C\subset D$ is given by an invariant character as in Theorem \ref{char}.
+\end{thm}
+\begin{proof}
+The Temperley--Lieb diagrams have their prescribed images in any subfactor of modulus $\sqrt N$. They give an embedding since the Gram form by closure is the same and faithful on the diagram algebra modulo its null space. This is the unique planar embedding of the scalar part. Apply Theorem \ref{extension}. Since the scalar maps are generated by $m,\eta$ the marking in Theorem \ref{recover} is automatic, and $v$ generates the representation category. The assertion on graph embeddings follows for the same reason.
+\end{proof}
+
+In particular the permutation realization of \cite{integer} and the projective realization at a square index describe exactly the same class of inclusions. The equivalence of the representation categories for algebras of the same dimension is discussed by Brannan, Elzinga, Harris and Yamashita \cite{behy}. Our assertion keeps the 2 given factors and their inclusion. Factoriality of the algebra carrying the action requires a separate argument.
+
+We prove this for $PO_l^+$ by adapting the last-degree argument of \cite{integer}. Factoriality of the Haar algebra itself for $l\geq3$ follows from the stronger results of Brannan \cite{br}. Here we need a statement about every semidual action. Write $E=\mathbb C^l$, and $W_m\subset E^{\otimes m}$ for the common kernel of the contractions of consecutive legs by $a^t b$. Thus $W_m$ carries the top irreducible of $u^{\otimes m}$ for $O_l^+$, by \cite{orth}. In particular $W_{2k}$ carries $v_k$ for its projective version.
+
+\begin{lem}\label{wordspan}
+The space $W_m$ is spanned by the tensors $a_1\otimes\ldots\otimes a_m$ satisfying $a_j^t a_{j+1}=0$ at every adjacent pair, for $l\geq2$.
+\end{lem}
+\begin{proof}
+In the polynomial ring in the coordinates of the $m$ vectors consider the ideal generated by $q_j=a_j^t a_{j+1}$. In lexicographic order take the variable groups in order of increasing $j$, putting coordinate 1 first at odd sites and coordinate 2 first at even sites. Then
+\[
+ in(q_j)=a_{j,r_j}a_{j+1,r_j},\qquad r_j=1,2,1,2,\ldots
+\]
+with $r_j$ alternating. These leading monomials are pairwise coprime. Thus the quadrics are a Gr\"obner basis, by the relatively prime criterion. The ideal is radical. Indeed if a power of a polynomial belongs to the ideal, reduce the polynomial first. A nonzero remainder would have leading monomial whose power is divisible by one of the displayed square-free monomials, hence it would itself be divisible by that monomial.
+
+By the Nullstellensatz a multilinear form vanishing on the indicated tensors belongs to this ideal. Taking multidegree $(1,\ldots,1)$ expresses it as a sum of the $q_j$ times multilinear forms on the remaining variables. These are precisely the forms annihilating the common kernel of the contractions, by finite dimensional duality. This proves the spanning assertion.
+\end{proof}
+
+For $v=u\otimes u$ write $\bar i=(i_2,i_1)$ if $i=(i_1,i_2)$, so $v_{ri}^*=v_{\bar r,\bar i}$. On $L^2(G)$ let $L_k$ be the space of coefficients of $v_k$ and $p_k$ the corresponding projection. Define
+\[
+ T_{ij}\xi=\sum_r v_{ri}^*\xi v_{rj}.
+\]
+Thus $(T_{ij}\xi)_{ij}=v^*(1\otimes\xi)v$. We have $T_{ij}^*=T_{\bar i,\bar j}$ by traciality and $\sum_{ij}T_{ij}^*T_{ij}=l^2\,id$ by unitarity.
+
+\begin{lem}\label{projraise}
+For $l\geq3$ and $k\geq1$ the map
+\[
+ L_k\longrightarrow\bigoplus_{i,j}L_{k+2},\qquad
+ \xi\to(p_{k+2}T_{ij}\xi)_{ij}
+\]
+is injective.
+\end{lem}
+\begin{proof}
+Let $\Pi$ project onto $W_{2k+4}$, and write $e_r$ for the standard basis vectors of $E^{\otimes2}$. In $v\otimes v_k\otimes v$ the last summand $v_{k+2}$ occurs once, on $W_{2k+4}$. Identifying coefficients with $\overline{W_{2k}}\otimes W_{2k}$, the map is $\bar R\otimes S$ up to ordering of the legs, where
+\[
+ Rw=\Pi\sum_r e_{\bar r}\otimes w\otimes e_r,\qquad
+ Sw=\big(\Pi(e_{\bar i}\otimes w\otimes e_j)\big)_{ij}.
+\]
+This follows by multiplying matrix coefficients and projecting both indices to the top summand.
+
+Take a nonzero spanning tensor $t=a_1\otimes\ldots\otimes a_{2k}$ of Lemma \ref{wordspan}. Choose $b\perp a_1$, $c\perp a_{2k}$ for the bilinear pairing, with $b^tc\ne0$. Indeed each hyperplane has dimension at least 2 and the annihilator of the other is a line. Similarly choose $a\perp b$ and $d\perp c$ with $a^td\ne0$. Then
+\[
+ t'=a\otimes b\otimes t\otimes c\otimes d\in W_{2k+4},\qquad
+ R^*t'=(a^td)(b^tc)t.
+\]
+Some component of $S$ also has adjoint sending $t'$ to a nonzero multiple of $t$, by taking a nonzero coordinate on each of the outside pairs. Thus both adjoints are onto.
+\end{proof}
+
+We pass from this calculation to an arbitrary action, without any restriction on the multiplicities.
+
+\begin{thm}\label{projfactor}
+Let $l\geq3$ and let $PO_l^+$ act on a finite tracial von Neumann algebra $P$ preserving the trace. If $v$ has a unitary eigenmatrix, then $Z(P)\subset P^G$. In particular $P$ is a factor when $P^G$ is a factor.
+\end{thm}
+\begin{proof}
+For $z\in Z(P)$ set $Z=\alpha(z)$ and $z_\xi=(h(\xi^*\,\cdot\,)\otimes id)Z$. As in \cite{integer} define $K\geq0$ by $\langle K\xi,\xi\rangle=\|z_\xi\|_2^2$. Parseval gives $Tr(K)=\|z\|_2^2$, and $K$ preserves every $L_k$, since coassociativity puts the corresponding slices in mutually orthogonal spectral spaces.
+
+Let $V$ be the eigenmatrix. The commutation of $Z$ with $v_{12}V_{13}$ gives $v_{12}^*Z v_{12}=V_{13}Z V_{13}^*$, with the identity matrix leg understood. Slicing and summing squared norms gives
+\[
+ z_{T_{ij}^*\xi}=[V(1\otimes z_\xi)V^*]_{ij},\qquad
+ \sum_{ij} T_{ij}^*KT_{ij}=l^2 K,
+\]
+where the second formula uses the permutation of the family by adjunction. Since $T_{ij}1=\delta_{ij}1$, the orthogonal complement of the constants reduces the family. If the restriction of $K$ to this complement is nonzero, its largest eigenvalue $\lambda$ has a finite dimensional eigenspace. For each $\xi$ in it we have
+\[
+ \sum_{ij}\|(\lambda-K)^{1/2}T_{ij}\xi\|_2^2=0
+\]
+on the complement. Thus the eigenspace is invariant under every $T_{ij}$. It is graded by the $L_k$ and has a last nonzero component, contradicting Lemma \ref{projraise}. Hence $Z=1\otimes z_1$. Coassociativity and injectivity give $z=z_1\in P^G$.
+\end{proof}
+
+Together with \cite{integer} this settles the case where $D$ is commutative or simple. The proofs use different descriptions of the top irreducible. This leaves the following question.
+
+\begin{question}
+Let $G=Aut^+(D)$ for a finite dimensional algebra $D$ of dimension $\geq5$ with its canonical trace. Suppose $G$ acts on a finite tracial von Neumann algebra $P$ preserving the trace, and the representation on $D$ has a unitary eigenmatrix. Do we have $Z(P)\subset P^G$?
+\end{question}
+
+We next compare with the construction beginning with an action of a covering group on $P$.
+
+If $u$ is a unitary representation of a compact quantum group on $\mathbb C^N$, we have the right action on $D=M_N(\mathbb C)$ given by
+\[
+ \beta(T)=u(T\otimes1)u^*.
+\]
+It preserves the normalized trace by unitarity of $\bar u$. The representation $v$ on $D$ is $u\otimes\bar u$ in the basis $\sqrt N e_{ij}$. There is a useful simplification for all these actions, independent of the fusion rules.
+
+\begin{prop}\label{matrix}
+For a semidual action on $P$ and a unitary eigenmatrix $V$ for $u$, the map $Z\to V^*ZV$ identifies the inclusion $M\subset M_N(\mathbb C)\mathbin{\Box}_G P$ with
+\[
+ M\longrightarrow M_N(M),\qquad x\to V^*(1\otimes x)V.
+\]
+In particular the upper endpoint is automatically a factor, and the index is $N^2$.
+\end{prop}
+\begin{proof}
+The equalizer relation is $(id\otimes\alpha)Z=u_{12}Z_{13}u_{12}^*$. Conjugating by $u_{12}V_{13}$ says precisely that the entries of $V^*ZV$ are fixed. The converse follows by reversing the computation. The index follows from Proposition \ref{algebra}.
+\end{proof}
+
+If we start with a semidual action of a covering group, we can take the von Neumann subalgebra $P_{\rm pr}\subset P$ generated by the spectral spaces belonging to the projective category. Products and adjoints stay in that category. Restricting the coaction gives a semidual action of the projective group on $P_{\rm pr}$, since the eigenmatrices of these representations have entries in $P_{\rm pr}$. Its fixed algebra and the equalizer for $M_l(\mathbb C)$ are unchanged. The coefficients in $M'\cap P_{\rm pr}$ are precisely the ones detected by the planar algebra.
+
+\begin{cor}\label{unmarked}
+For $S_N^+$ on $\mathbb C^N$ or $PO_l^+=PU_l^+$ on $M_l(\mathbb C)$, the unmarked traced standard invariant determines $C$ with both actions. For actions of $O_l^+$ and $U_l^+$ above the projective action, it determines the even part and the part generated spectrally by the alternating powers of $u\otimes\bar u$, respectively.
+\end{cor}
+\begin{proof}
+Apply Theorem \ref{universal} to the faithful action just described.
+\end{proof}
+
+We now examine whether the occurrence of just the scalar boxes forces minimality on the whole group. The answer can already change on passing from a free orthogonal group to a free unitary group of the same size.
+
+\begin{thm}\label{visibility}
+For $Aut^+(D)$ with $N=\dim D\geq4$ and factorial endpoints, equality with the Temperley--Lieb planar algebra is equivalent to minimality. The same holds for the conjugation action of $O_l^+$ with $l\geq2$. For the conjugation action of $U_l^+$ with $l\geq2$ there exist nonminimal semidual actions on factors with fixed points $R$ giving exactly the Temperley--Lieb planar algebra.
+\end{thm}
+\begin{proof}
+By Theorem \ref{exact}, equality means $\mathcal C_v=\mathbb C$. For $Aut^+(D)$ the fundamental representation generates. For $O_l^+$ write the polynomial part of $C$ as its even and odd parts, using the parity of the irreducibles. If the even part is scalar and $x$ is a nonzero odd element, then $x^*x$ and $xx^*$ are scalar. Thus $x$ is a multiple of a unitary, and $x^*y$ is scalar for every odd $y$. This makes the odd subspace one-dimensional, which is impossible since every odd irreducible of $O_l^+$ has dimension at least $l$. Thus $C=\mathbb C$.
+
+For $U_l^+$ induce a minimal action of $O_l^+$ with fixed points $R$, available by \cite{hyper}. Theorem \ref{induced} gives the same inclusion as for $O_l^+$, so all the boxes are the scalar ones. But $u\otimes u$ has a fixed vector on restriction to $O_l^+$ and none for $U_l^+$, as seen also on the scalar circle. Hence $C\ne\mathbb C$. The ambient algebra is a factor by the center criterion after Theorem \ref{induced}, since $L^\infty(U_l^+)$ is a factor by uniqueness of the reduced trace in \cite{unitary}.
+\end{proof}
+
+Thus a criterion phrased solely in terms of minimality on $G$ would lose some of the unitary examples. More generally, if $H\subset G$ and the action is induced from a minimal $H$-action, equality of all the scalar boxes for $\mathbb C\subset D$ is equivalent to full faithfulness of restriction on the category generated by $D$. Indeed the numbers in Theorem \ref{induced} test fixed vectors there, and bending tests all the morphisms.
+
+\section{Temperley--Lieb multiplicities}\label{TLgrowth}
+
+We use the notation of Theorem \ref{threeTL}, so that $N=\dim D$ is the index. All the computations up to the examples below use only the fusion rules in that theorem. Write $m_j=m(v_j)$, $d_j=\dim v_j$, and let $c_k=\frac1{k+1}\binom{2k}{k}$ be the Catalan numbers. In particular $d_0=1$, $d_1=N-1$ and $d_{j+1}=(N-2)d_j-d_{j-1}$.
+
+\begin{prop}\label{ballot}
+The change of variables from spectral multiplicities to box dimensions is triangular with diagonal $1$, given by
+\[
+ a_k=\sum_{j=0}^k f_{kj}m_j,\qquad
+ f_{kj}=\binom{2k}{k-j}-\binom{2k}{k-j-1}.
+\]
+In particular $a_k/c_k$ increases in the weak sense to $\sum_{j\geq0}(2j+1)m_j$, with infinity allowed.
+\end{prop}
+\begin{proof}
+The numbers $f_{kj}$ count paths of length $2k$ on the half-line from 0 to $2j$, by reflection at the first visit to $-1$. Taking 2 steps gives the fusion recurrence including the boundary $v\otimes v_0=v_0+v_1$. Thus $f_{kj}=[v^{\otimes k}:v_j]$ and Corollary \ref{invisible} applies. For $k\geq j$ we have
+\[
+ \frac{f_{kj}}{c_k}=(2j+1)\prod_{l=0}^{j-1}\frac{k-l}{k+2+l}.
+\]
+Each factor increases to 1. Extend by zero for $k<j$ and use monotone convergence.
+\end{proof}
+
+For instance $a_1=1+m_1$, $a_2=2+3m_1+m_2$ and $a_3=5+9m_1+5m_2+m_3$. Thus the dimensions alone recover the spectrum with multiplicities.
+
+\begin{thm}\label{growth}
+Let $s=\max\{1,\limsup_j m_j^{1/j}\}$ and let $q\geq1$ be given by $q+q^{-1}=N-2$. Then $1\leq s\leq q$ and
+\[
+ \|\mathcal G\|^2=2+s+s^{-1}
+\]
+for the principal graph of any of the inclusions in Theorem \ref{threeTL} with factorial endpoints.
+\end{thm}
+\begin{proof}
+The bound follows from $m_j\leq d_j$ and the recurrence for $d_j$, which gives $d_j=2j+1$ at $N=4$. Let $L(z)=\sum_k c_k z^k$ and $w=L(z)-1=zL(z)^2$. Splitting a path at its last rises to the successive heights $1,\ldots,2j$ leaves $2j+1$ excursions. Thus
+\[
+ \sum_k f_{kj}z^k=z^j L(z)^{2j+1},\qquad
+ \sum_k a_k z^k=L(z)\sum_j m_j w^j.
+\]
+For $0\leq z<1/4$ we have $0\leq w<1$ and $z=w/(1+w)^2$. All coefficients are $\geq0$, so convergence on the positive axis gives the radius. If $s>1$ it is reached at $w=1/s$. Otherwise the lower bound $a_k\geq c_k$ makes the radius exactly $1/4$. Apply Proposition \ref{generalrate}.
+\end{proof}
+
+We now examine the lower endpoint. We include the elementary graph argument to keep track of the position of the root. Let $D_\infty$ denote the tree obtained by attaching 2 leaves to the first vertex of a half-line.
+
+\begin{lem}\label{normtwo}
+An infinite connected bipartite graph of norm $2$ is the half-line, the doubly infinite line or $D_\infty$. For a principal graph the root on a half-line must be its endpoint, and on $D_\infty$ it must be a leaf.
+\end{lem}
+\begin{proof}
+A finite connected subgraph of norm 2 is impossible, since attaching one edge to a new vertex strictly increases its norm. This excludes cycles, double edges, a vertex of degree at least 4 and 2 trivalent vertices. For the last case take the path between them with 2 extra leaves at each end, with weight 2 on the path and 1 on the leaves. With one trivalent vertex we must have 2 arms of length 1. Otherwise we have the finite star with arm lengths $1,2,5$, of norm 2 by linear interpolation from weight 1 at the center to weight 0 one step past each leaf.
+
+If the root has degree at least 2, the inclusion bimodule splits as a sum of at least 2 nonzero summands. Tensoring any vertex with each summand, or with each conjugate on the other side, gives nonzero objects since the intermediate algebra is a factor. Thus every vertex has degree at least 2, counting multiplicity. This excludes an interior root whenever there is a leaf.
+\end{proof}
+
+For a finite principal graph the even return numbers divided by the corresponding even powers of the graph norm are bounded below by the squared root coordinate of a unit Perron vector. Thus at norm 2 the quotient by $c_k$ is unbounded. For the infinite graphs we can compute all the numbers.
+
+\begin{thm}\label{rigid}
+For $N\geq4$ the following conditions are equivalent for all the constructions of Theorem \ref{threeTL} with factorial endpoints.
+\begin{enumerate}
+\item The planar algebra is Temperley--Lieb.
+\item The algebra $\mathcal C_v$ is finite dimensional.
+\item The sequence $a_k/c_k$ is bounded.
+\end{enumerate}
+If $N>4$ and $\|\mathcal G\|=2$, then $(m_j)$ must be one of $(1,0,0,\ldots)$, $(1,1,1,\ldots)$ and $(1,0,1,0,\ldots)$, corresponding respectively to the half-line, the doubly infinite line and $D_\infty$.
+\end{thm}
+\begin{proof}
+By Proposition \ref{ballot} boundedness is equivalent to finite spectral support, hence to finite dimensionality of $\mathcal C_v$. It implies norm 2 and excludes a finite graph. On the half-line we get $a_k=c_k$. On the line we have $a_k=\binom{2k}{k}$, giving $m_j=1$ by telescoping.
+
+On $D_\infty$ the antisymmetric combination of the 2 leaves is killed by adjacency. On the symmetric subspace we have the half-line with first edge of weight $\sqrt2$, just as on the reflection invariant subspace of the line. Hence $a_k=\frac12\binom{2k}{k}$ for $k\geq1$, with $a_0=1$. The series in the proof of Theorem \ref{growth} gives
+\[
+ \sum_j m_j w^j=\frac12\left(\frac1{1-w}+\frac1{1+w}\right)
+ =\frac1{1-w^2}.
+\]
+Only the half-line has bounded quotient. By triangularity this means $m_j=0$ for $j>0$, or equivalently $\mathcal C_v=\mathbb C$. Apply Theorem \ref{exact}.
+
+Finally a finite principal graph has norm $\sqrt N$. Indeed the right dimensions of the simple bimodules obey the adjacency equations with multipliers 1 and $N$, the right dimensions of the inclusion bimodule and its conjugate. Rescaling the odd side by $\sqrt N$ gives a positive eigenvector of eigenvalue $\sqrt N$. This excludes a finite graph at norm 2 when $N>4$.
+\end{proof}
+
+The graph computation leaves a forked graph to consider at $N>4$. For this we use the annular decomposition of Jones \cite{ann}, in the form of Jones and Reznikoff \cite{jr}. In the irreducible case the exclusion of $D_\infty$ at index $>4$ also follows from Proposition 6.1 of Bisch and Nicoara \cite{bn}.
+
+\begin{thm}\label{annular}
+At $N>4$, for an extremal inclusion, let $h_l$ denote the annular multiplicity of weight $l$. We have
+\[
+ m_j=h_1+\ldots+h_j\qquad(j\geq1).
+\]
+In particular $m_1\leq m_2\leq\ldots$ and $m_1=0$ in the irreducible case. Among all inclusions at this index the only case outside Temperley--Lieb with graph norm $2$ is the doubly infinite line.
+\end{thm}
+\begin{proof}
+By extremality the planar algebra is spherical. In degree $l\geq1$, $h_l$ is the dimension of the common kernel of the elementary caps. In degree 1 the 2 closures give the same normalized trace, so $h_1=a_1-1=m_1$. Since $\sqrt N>2$, the vacuum contributes $c_k$ and each module of weight $l\geq1$ contributes $\binom{2k}{k-l}$, giving
+\[
+ a_k=c_k+\sum_{l=1}^k h_l\binom{2k}{k-l}.
+\]
+On the other hand, telescoping the formula of Proposition \ref{ballot} gives the same expression with $m_1$ at weight 1 and $m_l-m_{l-1}$ at weights $l\geq2$. The change of basis is triangular, giving the formula. The forked graph $D_\infty$ has irreducible root, hence gives an extremal inclusion, but would yield $h_3=m_3-m_2=-1$. Apply Theorem \ref{rigid}.
+\end{proof}
+
+We give a more precise asymptotic formula. This uses the spectral measure method as in the work of Bisch and Nicoara \cite{bn,bn2} on annular multiplicities. In our case the polynomial giving the multiplicity is the character polynomial of $v_j$.
+
+\begin{thm}\label{ratio}
+Let $\nu$ be the spectral measure of the square of adjacency at the root and put $r=\|\mathcal G\|^2$. If $r>4$, then $m_j$ is eventually positive and
+\[
+ \lim_{j\to\infty}\frac{m_{j+1}}{m_j}=s,\qquad
+ \lim_{j\to\infty}\frac{m_j}{d_j}=\nu(\{N\}).
+\]
+The second formula holds also for $r=4$ and $N\geq4$.
+\end{thm}
+\begin{proof}
+Let $P_0=1$, $P_1=x-1$ and $P_{j+1}=(x-2)P_j-P_{j-1}$. The fusion rules give $x^k=\sum_j f_{kj}P_j(x)$ and $P_j(N)=d_j$. Since $a_k$ is the $k$-th moment of $\nu$, triangularity gives
+\[
+ m_j=\int P_j(x)\,d\nu(x),\qquad
+ P_j(2+z+z^{-1})=\sum_{l=-j}^j z^l.
+\]
+The last formula follows from the recurrence. Thus the polynomials of \cite{bn,bn2} are $q_j=P_j-P_{j-1}$, with $q_j(2+z+z^{-1})=z^j+z^{-j}$. For an extremal inclusion at $N>4$ we recover $h_j=\int q_j\,d\nu$ for $j\geq2$, by Theorem \ref{annular}.
+
+On $[0,4]$ the modulus is bounded by $2j+1$. For $x>4$ take $z=z(x)>1$. Then $P_j(x)$ is positive increasing in $x$ and $P_{j+1}/P_j$ converges to $z(x)$ uniformly on compact subintervals of $(4,\infty)$.
+
+The top of the support is $r$ by Proposition \ref{generalrate}. For $4<a<b<r$, the contribution from $[0,a]$ is bounded in absolute value by $(2j+1)z(a)^j$, whereas that from $[b,r]$ is at least $\nu([b,r])z(b)^j$. Thus the ratio is asymptotically bounded between $z(a)$ and $z(r)$. Letting $a$ increase to $r$ gives $z(r)=s$.
+
+Finally $|P_j(x)|\leq d_j$ on $[0,N]$ and $P_j(x)/d_j\to0$ for every $x<N$. At $N=4$ this follows by summing the geometric progression on the unit circle away from 1. Dominated convergence proves the second formula.
+\end{proof}
+
+Thus at $N>4$ an irreducible example outside Temperley--Lieb has exponentially increasing multiplicities, even if the first extra box occurs very late. For a reducible inclusion the line is a genuine exception, as we will see next.
+
+For the next examples take $G=S_N^+$, $N\geq5$, with its action on $D=\mathbb C^N$. We will always have $M=R$, $B=D\mathbin{\Box}_G P$ a factor and $P$ a factor. We use the reconstruction theorem of \cite{integer} in the following form. Any index $N$ subfactor $A\subset B$ gives such an action with fixed points $A$ when $A$ is hyperfinite. Its box dimensions determine the multiplicities by Proposition \ref{ballot}.
+
+The minimal examples come from the Temperley--Lieb subfactors of $R$ constructed in \cite{tl}. They have $a_k=c_k$ and $s=1$. At the same rate we have the inclusion constructed by Jones \cite{jones} using the fundamental group of $R$. For its planar algebra see Das, Ghosh and Gupta \cite{dgg}, and for the reducible $A_\infty^{(1)}$ case see \cite{amp}. We compute the corresponding multiplicities for $S_N^+$.
+
+\begin{thm}\label{line}
+For every integer $N>4$ there is a nonminimal example over $R$ with
+\[
+ m_j=1\quad(j\geq0),\qquad a_k=\binom{2k}{k}
+\]
+and with principal graph the doubly infinite line. This inclusion is reducible and nonextremal.
+\end{thm}
+\begin{proof}
+Choose $0<t<1/2$ with $t(1-t)=1/N$. In a copy $B$ of $R$ take complementary projections $p_1,p_2$ of traces $t_1=t,t_2=1-t$ and isomorphisms $\theta_i:R\to p_iBp_i$. Use the inclusion
+\[
+ R\longrightarrow B,\qquad x\to\theta_1(x)+\theta_2(x).
+\]
+The inclusion bimodule splits as $H_1\oplus H_2$ with $H_i=p_i L^2(B)$. Each is a Morita equivalence, of right dimension $t_i$ and left dimension $1/t_i$, by the corner dimension formula. Hence the index is $1/t+1/(1-t)=N$. The 2 normalized dimension traces on the summands have weights $t_i$ and $1/(Nt_i)$, which differ.
+
+The invertible $R$-bimodule $L=H_1\otimes_B\bar H_2$ has right dimension $t_1/t_2\ne1$, so its powers are pairwise inequivalent. The even generator is $2\cdot1+L+L^{-1}$. Its $k$-th power has trivial multiplicity
+\[
+ [z^0](2+z+z^{-1})^k=\binom{2k}{k}.
+\]
+The even vertices are $L^j$ and the odd vertices $L^j H_2$, with $L^j$ adjacent to $L^jH_2$ and $L^{j+1}H_2$. Reconstruction and Proposition \ref{ballot} finish the proof.
+\end{proof}
+
+At the other endpoint let $H$ be any group of order $N$ acting regularly on the $N$ points. Use an outer Bernoulli action on $Q=R$ in Theorem \ref{induced}. This gives $Q^H\subset Q$, of depth 2, and
+\[
+ a_k=N^{k-1}\qquad(k\geq1).
+\]
+Indeed the character of the regular representation is supported at the identity, and $a_k$ is its $k$-th moment. Thus $s=q$. By Proposition \ref{ballot} the first multiplicities are $m_1=0$, $m_2=N-2$ and $m_3=N^2-5N+5$.
+
+\section{Actions of discrete group duals}
+
+For a discrete group $\Gamma$ we can describe all the possibilities for the multiplicities over $R$. We write $P_g$ for the homogeneous subspace of a left $\widehat\Gamma$-action, so $\alpha(x)=g\otimes x$ on $P_g$, using group elements for the corresponding unitaries.
+
+\begin{thm}\label{group}
+A semidual action of $\widehat\Gamma$ over $M$ is given by a twisted crossed product $P=M\rtimes_{\sigma,w}\Gamma$. Put
+\[
+ K=\{g\in\Gamma\mid \sigma_g\text{ is inner}\}.
+\]
+Then $K$ is normal, $m(g)=1_K(g)$ and $C$ is a twisted group von Neumann algebra of $K$. Its second action is conjugation by the implementing unitaries of $\Gamma$. The algebra $P$ is a factor precisely when this action on $C$ is ergodic.
+\end{thm}
+\begin{proof}
+Choose unitaries $U_g\in P_g$, $U_e=1$. Then $P_g=MU_g$, $\sigma_g=Ad(U_g)|_M$ and $w(g,h)=U_gU_hU_{gh}^*\in M$. Associativity gives the cocycle identities. Taking the coefficient at the identity gives the expectation and identifies the tracial completions. Conversely these unitaries give semiduality, and the crossed product expectation followed by the trace is tracial since the automorphisms preserve the trace.
+
+The outer classes give a homomorphism, with kernel $K$. An element $bU_g$ commutes with $M$ precisely when $b\sigma_g(x)=xb$ for all $x$. A nonzero solution is a scalar times a unitary by factoriality. Thus for $g\in K$ choose a unitary $c_g$ on the resulting line. The products $c_gc_h$ are scalar multiples of $c_{gh}$, giving a scalar cocycle by associativity. The trace vanishes off the identity component. This gives the description of $C$. The last assertions follow from Propositions \ref{transport} and \ref{cen}, since $w(g,h)$ commutes with $C$.
+\end{proof}
+
+Here and below we use the elementary fact that every countable group acts outerly on $R$. For instance let the group permute tensor factors of $M_2(\mathbb C)$ indexed by $\Gamma\times\mathbb N$, by translation of the first index. A unitary implementing a nontrivial translation could be approximated in the norm $\|\cdot\|_2$ by finite tensor unitaries. Testing on a trace zero unitary at a site outside the finite support gives a contradiction, since its translate is orthogonal to it.
+
+\begin{cor}\label{icc}
+Over $R$ every normal subgroup $K$ occurs, even with untwisted $C=L(K)$. If every nonidentity element of $K$ has infinite conjugacy class in $\Gamma$, one can always take $P$ to be a factor. In particular for an ICC group this gives the full list of multiplicity functions on factors.
+\end{cor}
+\begin{proof}
+Pull an outer action of $\Gamma/K$ back to $\Gamma$ and take the ordinary crossed product. The coefficients of a conjugation invariant element in $L(K)$ are constant on conjugacy classes and square summable, so vanish off the identity under the stated hypothesis.
+\end{proof}
+
+A finite nonscalar $C$ can occur on factors here. For instance let $\Gamma=F_2\times(\mathbb Z_d)^2$ and take the tensor product of an outer crossed product $R\rtimes F_2$ with $M_d(\mathbb C)$. Grade the latter by the powers of the clock and shift matrices, using $UV=e^{2\pi i/d}VU$ and $U^d=V^d=1$. All components contain unitaries and $C=M_d(\mathbb C)$. Theorem \ref{rigid} rules out this possibility for the fundamental permutation inclusion with factorial endpoints.
+
+There is a useful direct realization of group-type subfactors in this language. Let $H,L$ be finite groups, $\Gamma=H*L$, and let $\sigma$ be a genuine action of $\Gamma$ on $R$ whose restrictions to the 2 groups are outer actions. In $P=R\rtimes\Gamma$ use the dual action. The letter $L$ here denotes the second group, and $L(H)$ denotes a group algebra.
+
+\begin{prop}\label{corner}
+Take the regular representation of $H$ on itself and the graded inclusion
+\[
+ D_0=L(H)\subset D_1=M_{|H|}(\mathbb C)\otimes L(L),\qquad
+ \deg(e_{ij}\otimes l)=i l j^{-1}\in\Gamma
+\]
+where $i,j\in H$ and $l\in L$. This is a faithful Markov example for $\widehat\Gamma$. Its fixed point inclusion, compressed by the averaging projection of $H$ in $X_0$, is $R^H\subset R\rtimes L$.
+\end{prop}
+\begin{proof}
+The degrees multiply on nonzero products, and the left translation matrix of $h$ is homogeneous of degree $h$. The degrees generate $\Gamma$. The trace on the regular representation is the group trace, giving the Markov condition and index $|H||L|$.
+
+Conjugate $X_1$ by the adjoint of the diagonal matrix $(U_i)_{i\in H}$ on the $P$-leg, where $U_g$ are the group unitaries. The $ij$ entry with label $l$ now has coefficients in $RU_l$. Dropping the redundant $l$-label identifies the result with $M_{|H|}(R\rtimes L)$, preserving products and trace. The smaller algebra is generated by
+\[
+ x\to diag(\sigma_{i^{-1}}(x))_{i\in H},\qquad
+ h\to\sum_j e_{hj,j}\otimes1.
+\]
+It is the regular copy of $R\rtimes H$. The averaging projection is the rank one constant projection in the matrix leg. Compression averages the diagonal over $H$ and fixes the translation matrices at the value 1 in the corner. This gives the asserted inclusion.
+\end{proof}
+
+Both algebras before compression are factors. Compression by a nonzero projection in the smaller factor preserves the standard invariant, as is seen by cutting the inclusion bimodule on both sides by the projection and cancelling the corresponding Morita equivalences in alternating words. Thus one can study the following examples either by this single graded inclusion or by the fundamental quantum permutation inclusion.
+
+Even existence of a nonminimal action on a factor is restrictive. For $\widehat{\mathbb Z_p}$ with $p$ prime, a nontrivial inner kernel would be the whole group. Then $C$ would be generated by one homogeneous unitary. Conjugation by the implementing generator fixes this unitary, contradicting Proposition \ref{cen}.
+
+Different asymptotic constants in Theorem \ref{fullrate} can already occur for one grading of a matrix algebra.
+
+\begin{thm}\label{three}
+For any finite list of integers $l_1,\ldots,l_p\geq2$ there is a group dual with a faithful action on a matrix algebra $D$ such that the quotient limit
+\[
+ \lim_{k\to\infty}a_k/b_k
+\]
+takes each of the values $1,l_1^2,\ldots,l_p^2,\infty$ as the semidual action varies. The algebras carrying the actions and the $2$ endpoints can all be taken hyperfinite factors.
+\end{thm}
+\begin{proof}
+Take $\Lambda=\mathbb Z\wr\mathbb Z$, an amenable ICC group. Indeed shifting a nonzero finitely supported lamp configuration gives infinitely many conjugates, and conjugating an element of nonzero shift by powers of a single lamp does the same. Put
+\[
+ \Gamma=\Lambda\times\prod_{i=1}^p(\mathbb Z_{l_i})^2
+\]
+and grade a matrix algebra by a generating tuple containing the identity as in Section 12. The character has reduced norm $\dim D$ by amenability.
+
+Use first an outer crossed product by $\Gamma$. Next, for each $i$, use the outer crossed product by the complementary direct factors tensored with the clock and shift algebra $M_{l_i}(\mathbb C)$. Finally use the outer crossed product by the finite part tensored with $L(\Lambda)$ with its coproduct. These are factors with fixed points $R$ and relative commutants respectively $\mathbb C$, $M_{l_i}(\mathbb C)$ and $L(\Lambda)$. They are hyperfinite by amenability. The diagonal conjugation of Proposition \ref{diag} still works with a scalar cocycle, using $U_{g_i}^*U_{g_j}$ as homogeneous unitaries. Thus the upper endpoints are matrix algebras over $R$. Apply Theorem \ref{fullrate}.
+\end{proof}
+
+\section{A continuum of graph norms}
+
+We first construct a continuum of principal graph norms for irreducible subfactors of $R$ at every composite index greater than 4. For this we use the construction of Bisch and Haagerup \cite{bh}. For general marked groups related results on the cardinality of the set of spectral radii are due to Kassabov and Pak \cite{kp}. Here the orders of the 2 groups and the probability on their free product will be fixed.
+
+For the construction we need many quotients of $H*L$ with a strict change in the norm of one particular averaging operator at every step. We give the group argument in detail. It applies already to $\mathbb Z_2*\mathbb Z_3$, where the free subgroup used below has rank 2.
+
+We first recall the comparison of random walks under a quotient, in the form of Kesten's criterion \cite{kesten}. The proof explains why strictness will hold for the measure coming from the subfactor.
+
+\begin{lem}\label{kesten}
+Let $\mu$ be a symmetric finitely supported generating probability on a discrete group $\Lambda$ with $\mu(e)>0$. If $\pi:\Lambda\to\Lambda'$ is onto with nonamenable kernel, then
+\[
+ \|\lambda_\Lambda(\mu)\|<\|\lambda_{\Lambda'}(\pi_*\mu)\|
+\]
+in the left regular representations.
+\end{lem}
+\begin{proof}
+Some finite symmetric probability $\nu$ supported in the kernel has regular norm less than 1, by Kesten's criterion applied to a finitely generated nonamenable subgroup. Such a subgroup exists since amenability passes to directed unions. The norm on $\Lambda$ is the same by coset decomposition. For some $l$ and $\epsilon>0$ we have $\mu^{*l}\geq\epsilon\nu$ by the holding probability and generation.
+
+For any positive measure $\eta$, the norm of its convolution operator is at most that of $\pi_*\eta$. Indeed replace a vector by its fiberwise $l^2$-norms and use the triangle inequality on each fiber. Apply this to $\eta=\mu^{*l}-\epsilon\nu$. On the quotient the corresponding operator is $\lambda_{\Lambda'}(\pi_*\mu)^l-\epsilon I$. For a symmetric positive measure the norm is the top of the spectrum, by replacing vectors with their absolute values. Thus
+\[
+ \|\lambda_\Lambda(\mu)\|^l
+ \leq\|\lambda_{\Lambda'}(\pi_*\mu)\|^l-\epsilon+\epsilon\|\lambda_\Lambda(\nu)\|.
+\]
+This gives the strict inequality.
+\end{proof}
+
+To produce the kernels we start with a free group $F_m$, $m\geq2$, on $s,a_1,\ldots,a_{m-1}$. The kernel $B$ of the exponent of $s$ is freely generated by
+\[
+ a_{r,i}=s^i a_r s^{-i},\qquad 1\leq r<m,\quad i\in\mathbb Z.
+\]
+This follows also by writing the free group as the semidirect product of the free group on these symbols by the shift.
+
+For $S$ a set of positive integers let $K_S$ be the normal closure in $F_m$ of the commutators
+\[
+ [a_{r,0},a_{p,n}],\qquad n\in S,\quad 1\leq r,p<m.
+\]
+They impose commutation between sites at distances in $S$. We have $K_S\subset[B,B]$. We will also use the larger subgroup $K_*=[B,B]$, giving the amenable quotient $\mathbb Z^{m-1}\wr\mathbb Z$.
+
+\begin{lem}\label{symm}
+Let $\mathcal A$ be a finite family of automorphisms of $F_m$ containing the identity and put $J_S=\bigcap_{\theta\in\mathcal A}\theta(K_S)$. For $S\subset T$ with $T-S$ unbounded, $J_T/J_S$ is nonamenable. The conclusion persists if $J_T$ is replaced by $J_*=\bigcap_\theta\theta(K_*)$.
+\end{lem}
+\begin{proof}
+Choose $n\in T-S$ sufficiently large as specified below. There is a surjection
+\[
+ p_n:B\to F_{2(m-1)}
+\]
+retaining all generators at sites 0 and $n$, killing all others. It kills $K_S$, since the only possible distance between 2 retained distinct sites is $n$. We show that $p_n(\theta(K_T))$ is a nontrivial normal subgroup of this free group for each $\theta$. Here $\theta(K_T)\subset [F_m,F_m]\subset B$, and normality follows from surjectivity.
+
+Fix $\theta$ and put $b_r=\theta(a_r)$, $y=\theta(s)$. First suppose all $b_r$ have shift zero, meaning exponent of $s$ equal to zero. Then $y$ has shift $\epsilon=\pm1$ and the image of $b_1$ in the abelianization of $B$ is a nonzero finitely supported vector, since its image in the abelianization of $F_m$ is nonzero. Choose one site $i$ where this vector is nonzero. In the commutator
+\[
+ [b_1,y^{\epsilon n}b_1y^{-\epsilon n}]
+\]
+translate both entries by $-i$ using conjugation by $s^{-i}$. This commutator belongs to $\theta(K_T)$, since negative distances give the same commuting relations. On the abelianization of $B$ the second vector is the first translated by $n$. For $n$ larger than the diameter of the support, the 2 retained vectors are nonzero and supported at opposite retained sites. Their images in the free group cannot commute, since commuting elements of a free group lie in a cyclic subgroup when one is nontrivial.
+
+Now suppose $b=b_r$ has shift $p\ne0$. Pass to the quotient by $[B,B]$. Write elements there as $(f,p)$, with $f$ a Laurent polynomial vector over $\mathbb Z$ and multiplication
+\[
+ (f,p)(g,q)=(f+z^p g,p+q).
+\]
+Write $y=(g,q)$ and $b=(f,p)$ in this quotient. They cannot commute. Indeed $(1-z^q)f=(1-z^p)g$ would give $q f(1)=p g(1)$ by differentiation at 1, contradicting independence of the 2 columns in the abelianization of $F_m$.
+
+Conjugation by $y$ changes the polynomial of $b$ by the nonzero vector $D=(1-z^p)g+(z^q-1)f$. Conjugation by $y^n$ changes it by
+\[
+ (1+z^q+\ldots+z^{(n-1)q})D\ne0.
+\]
+Any 2 elements of the same shift $p\ne0$ with different polynomials do not commute. Thus $[b,y^n b y^{-n}]\in\theta(K_T)$ has nonzero image in the abelianization of $B$. Translate one nonzero coordinate to site 0. Its image under $p_n$ is nontrivial. This case puts no further restriction on $n$, and there are only finitely many bounds from the first case.
+
+Finally, 2 nontrivial normal subgroups of a nonabelian free group have nontrivial commutator subgroup with each other. Otherwise one lies in a cyclic centralizer, whereas a nontrivial cyclic subgroup cannot be normal. Taking successive commutators of the subgroups $\theta(K_T)$ therefore gives a subgroup of $J_T$ with nontrivial image under $p_n$. In particular $p_n(J_T)$ is nontrivial and normal, hence nonabelian free. Since $p_n$ kills $J_S$, this proves the assertion. The last conclusion follows from $J_T\subset J_*$.
+\end{proof}
+
+The finite intersection in this lemma allows us to get back from a free subgroup to the original group without losing strictness.
+
+\begin{thm}\label{chain}
+Let $H,L$ be finite groups of orders $h,l\geq2$, with $hl>4$. There is an increasing family of normal subgroups $J_t$ of $\Gamma=H*L$, $0\leq t\leq1$, with $J_0=\{e\}$, such that in $\Lambda_t=\Gamma/J_t$ the groups $H,L$ embed with trivial intersection. All the $\Lambda_t$ are infinite, $\Lambda_1$ is amenable, and $\Lambda_t\to\Lambda_{t'}$ has nonamenable kernel whenever $t<t'$.
+\end{thm}
+\begin{proof}
+The kernel $F$ of $\Gamma\to H\times L$ is free of rank $m=(h-1)(l-1)\geq2$. Indeed it acts freely on the free product tree, with quotient the complete bipartite graph on $h$ and $l$ vertices. Choose a free basis as above. For $\mathcal A$ take conjugations by coset representatives of $F$ in $\Gamma$, including the identity. Intersecting the conjugates gives normal subgroups of $\Gamma$ since each $K_S$ is normal in $F$.
+
+Enumerate the rationals of $(0,1)$ as $(r_n)_{n\geq1}$ and take $S_t=\{n\mid r_n<t\}$. For $t<1$ put $J_t=J_{S_t}$ and put $J_1=J_*$. The difference of the sets of distances is unbounded for every strict pair of parameters. Lemma \ref{symm} proves the assertion on kernels, using $T=S_1$ at the last step.
+
+All the quotients map onto $H\times L$ and the image of $F$ still maps onto $\mathbb Z$. Finally $F/J_*$ embeds in a finite product of the amenable groups $F/\theta(K_*)$, and $\Lambda_1$ is a finite extension of this subgroup.
+\end{proof}
+
+Let a group $\Lambda$ generated by finite subgroups $H,L$ act outerly on $R$, with $H\cap L=\{e\}$. As before write $h=|H|$, $l=|L|$. Consider the inclusion of Bisch and Haagerup \cite{bh}
+\[
+ A=R^H\subset R\subset R\rtimes L=B.
+\]
+We recall the counting formula, with the normalization needed for the comparison of norms. See also the planar algebra computation of Bisch, Das and Ghosh \cite{groupplan}.
+
+\begin{prop}\label{walk}
+Put $p_H=h^{-1}\sum_{g\in H}g$, $p_L=l^{-1}\sum_{g\in L}g$ in $L(\Lambda)$ and $\mu=p_Hp_Lp_H$. The inclusion $A\subset B$ is irreducible of index $hl$, and
+\[
+ a_k=(hl)^k\tau_\Lambda(\mu^k),\qquad
+ \|\mathcal G\|^2=hl\|\mu\|
+\]
+where $\tau_\Lambda$ is the group trace. The inclusion has infinite depth if $\Lambda$ is infinite.
+\end{prop}
+\begin{proof}
+Write $Y={}_A L^2(R)_R$ and $Z={}_R L^2(B)_B$. The $R$-bimodules $\bar Y Y$ and $Z\bar Z$ are the sums of the automorphism bimodules of $H$ and $L$ respectively. For the first assertion use the basic construction $R\rtimes H$ of $R^H\subset R$ and for the second use the Fourier decomposition of $R\rtimes L$. These bimodules multiply according to the group law and distinct elements give inequivalent simples by outerness.
+
+The inclusion bimodule is $YZ$. For $k\geq1$ adjunction identifies the positive box space with
+\[
+ Hom_{R-R}\big(\bar Y Y,(Z\bar Z\,\bar Y Y)^{k-1}Z\bar Z\big).
+\]
+Its dimension counts words with $k$ letters from each group in alternating order and product the identity. This is $(hl)^k\tau_\Lambda((p_Hp_L)^k)$, giving the first formula by traciality. At $k=1$ the count is 1. The index is the product of the 2 group orders. Taking roots gives the norm formula since $\mu$ is positive and the trace faithful.
+
+If the depth were finite, the words $\bar Y(YZ\bar Z\bar Y)^k Y$ would involve only finitely many simple $R$-bimodules altogether, by decomposing the middle words first. But they contain all the alternating products starting and ending in $H$, including identity letters. This exhausts $\Lambda$.
+\end{proof}
+
+The free product gives an explicit starting value. We include the computation to compare the growth coming from the finite groups with the growth coming from $S_{hl}^+$.
+
+\begin{lem}\label{freevalue}
+For $\Lambda=H*L$ with $h,l\geq2$ the norm of the principal graph is
+\[
+ \|\mathcal G\|=\sqrt{h-1}+\sqrt{l-1}
+\]
+for the inclusion of Proposition \ref{walk}.
+\end{lem}
+\begin{proof}
+In $l^2(\Lambda)$ the normalized indicators of the cosets $Hg$ and $Lg$ give orthonormal bases for the ranges of the 2 projections. Their matrix of scalar products is the incidence matrix of the free product tree divided by $\sqrt{hl}$. Indeed an intersection consists of one point or is empty. Since $\|p_Hp_Lp_H\|=\|p_Hp_L\|^2$, the desired norm is the adjacency norm of the tree.
+
+Orient the tree towards an end, giving every vertex a parent. Assign positive weights with each child of a vertex of degree $d$ having $1/\sqrt{d-1}$ times its weight. The sum of adjacent weights divided by the weight at a vertex is $\sqrt{h-1}+\sqrt{l-1}$. The weighted Schur test gives the upper bound. On a descending subtree truncated after $r$ generations the sum of squares is the same at each generation. The 2 boundary generations therefore contribute a relative error tending to zero in the Rayleigh quotient, giving equality.
+\end{proof}
+
+We can now use all the quotients of Theorem \ref{chain}. The probability $\mu$ of Proposition \ref{walk} is symmetric, contains the identity in its support and generates $\Lambda$. It is the image of the same probability on the free product throughout the family.
+
+\begin{thm}\label{continuum}
+Let $N=hl>4$ with $h,l\geq2$. There are irreducible infinite depth subfactors of $R$ of index $N$ with principal graph norms $\gamma_t$, $0\leq t\leq1$, satisfying
+\[
+ \gamma_0=\sqrt{h-1}+\sqrt{l-1},\qquad
+ \gamma_t<\gamma_{t'}\ (t<t'),\qquad \gamma_1=\sqrt N.
+\]
+For every $D$ of dimension $N$ they are realized by semidual actions of $Aut^+(D)$ with fixed points $R$. The actions take place on factors for $D=\mathbb C^N$, and also for $D=M_d(\mathbb C)$ if $N=d^2$.
+\end{thm}
+\begin{proof}
+Take cyclic groups of the required orders, form $\Lambda_t$ and use the outer Bernoulli action of each $\Lambda_t$ on $R$. Proposition \ref{walk} gives the required inclusions. The initial value follows from Lemma \ref{freevalue}. Lemma \ref{kesten} applied to each quotient in Theorem \ref{chain} gives strict increase. At the final parameter the quotient is amenable, so $\|\mu\|=1$ by Kesten's criterion. Both factors in the inclusion are hyperfinite. Apply Theorem \ref{universal} and use \cite{integer} in the permutation case and Theorem \ref{projfactor} in the matrix case.
+\end{proof}
+
+At index 6 the starting norm is $1+\sqrt2$ and the final one is $\sqrt6$. Compare with the families of Bisch, Nicoara and Popa \cite{bnp} and Brothier and Vaes \cite{bv}, where the standard invariant is fixed. Here the graph norms distinguish the standard invariants. At index 9 the norms increase from $2\sqrt2$ to $3$, so the squared norms increase from 8 to 9. All these actions are nonminimal since the starting norms exceed 2.
+
+There are 2 descriptions of the variation in this theorem. Using $S_N^+$ the exponential rates of the multiplicities themselves vary strictly. Using the fixed graded inclusion of Proposition \ref{corner}, the multiplicities for $\widehat{H*L}$ are simply $1_{J_t}$. The ambient algebra is again a factor by Corollary \ref{icc}, since every nonidentity element of $J_t$ has infinite conjugacy class already in the normal free subgroup of rank at least 2.
+
+We give a second application of Lemma \ref{symm}, this time directly to the matrix actions of Section 8. In these examples the index is a square and the inclusions are reducible.
+
+\begin{thm}\label{orthchain}
+Fix $l\geq3$ and take $G=PO_l^+=PU_l^+$ acting on $M_l(\mathbb C)$. There are semidual actions on factors with fixed points $R$ for which the associated index $l^2$ subfactors of $R$ have infinite depth and principal graph norms $\eta_t$ satisfying
+\[
+ \eta_0=2\sqrt{l-1},\qquad \eta_t<\eta_{t'}\ (0\leq t<t'\leq1),\qquad
+ \eta_1=l.
+\]
+The finite dimensional action of $G$ is unchanged throughout the family.
+\end{thm}
+\begin{proof}
+Put $\Gamma=\mathbb Z_2*\ldots*\mathbb Z_2$ with $l$ canonical involutions $g_1,\ldots,g_l$. The even subgroup $F$ is free of rank $l-1$ on $g_i g_l$, $i<l$. Indeed adjoining an involution acting on the free basis by sending each generator to its inverse gives back the displayed free product. Apply the construction in the proof of Theorem \ref{chain} to this $F$, taking the identity and conjugation by $g_l$ for $\mathcal A$. We get normal subgroups $J_t\subset F$ of $\Gamma$, starting at the trivial subgroup. The even groups $F/J_t$ are infinite, the last is amenable, and all strict quotient maps between them have nonamenable kernel.
+
+Put $\Lambda_t=\Gamma/J_t$. The diagonal matrix with entries the images of $g_i$ gives a quantum subgroup $\widehat{\Lambda_t}$ of $O_l^+$ and of $U_l^+$. On the projective coefficients the image is exactly the group algebra of $F/J_t$, generated by the $g_i g_j$. Thus $\widehat{F/J_t}\subset G$. Induce the dual of an outer Bernoulli action of $\Lambda_t$ on $R$ to either covering group by Theorem \ref{induced}. On the cover the ambient algebra is a factor, by Vaes and Vergnioux \cite{vv} for $O_l^+$ and by \cite{unitary} for $U_l^+$. The upper endpoint is $M_l(R)$ by Proposition \ref{matrix}. Passing to the projective spectral algebra as in Section 8 leaves the inclusion unchanged, and Theorem \ref{projfactor} gives factoriality there. Equivalently one can induce from the dual of the restricted outer action of $F/J_t$.
+
+On restriction the matrix units have degrees $g_i g_j$, writing $g_i$ also for the images. These generate $F/J_t$. The even category therefore contains infinitely many inequivalent automorphism bimodules, by the matrix entry computation for the outer action, and $a_1\geq l$ from the diagonal entries. The dimension formula, using the character of the restricted action, gives
+\[
+ a_k=l^{2k}\tau_{\Lambda_t}(\mu_t^k),\qquad
+ \mu_t=\left(\frac1l\sum_{i=1}^l g_i\right)^2.
+\]
+Here $\mu_t$ is a positive symmetric probability generating the even group with a positive mass at the identity. Its regular norm there is the same as on $\Lambda_t$ by coset decomposition. Consequently $\eta_t^2=l^2\|\mu_t\|$. Lemma \ref{kesten} gives strict increase, and amenability gives the final value. At $t=0$ the sum of the involutions is adjacency on the $l$-regular tree. The weight computation in Lemma \ref{freevalue} gives its norm $2\sqrt{l-1}$.
+\end{proof}
+
+At index 9 the 2 constructions have the same extreme norms $2\sqrt2$ and $3$. One construction has irreducible inclusions, and the other has at least 3 linearly independent elements in the first relative commutant. The comparison by growth leaves this distinction undetected.
+
+\begin{question}
+For a prime index $N\geq5$, which spectral growth rates occur for irreducible infinite depth subfactors of $R$ in the quantum permutation construction?
+\end{question}
+
+The intermediate factor in Theorem \ref{continuum} accounts for the product of the 2 orders. The construction provides no such factorization at prime index.
+
+\section{Diagonal subfactors and cocycles}
+
+We finish with the information which is missed even by the entire sequence of dimensions. For a group dual, suppose that $g_0=e,g_1,\ldots,g_{d-1}$ generate $\Gamma$. Grade $D=M_d(\mathbb C)$ by
+\[
+ \deg(e_{ij})=g_i^{-1}g_j.
+\]
+Let $\sigma$ be a genuine action of $\Gamma$ on $R$ with inner kernel $K$, and use $P=R\rtimes_\sigma\Gamma$. Denote by $\bar g$ the image of $g$ in $\Lambda=\Gamma/K$.
+
+\begin{prop}\label{diag}
+The fixed point inclusion of $\mathbb C\subset D$ is the diagonal inclusion
+\[
+ R\longrightarrow M_d(R),\qquad x\to diag(\sigma_{g_i}(x))_i.
+\]
+Its positive box dimensions are the coefficients of the identity in $(\sum_{i,j}\bar g_i^{-1}\bar g_j)^k$. Its even category on the $R$ side is pointed, with group of simple objects $\Lambda$ and associator given, up to convention, by the obstruction of the kernel $\Lambda\to Out(R)$.
+\end{prop}
+\begin{proof}
+Conjugation by the diagonal matrix $(U_{g_i})_i$ identifies the equalizer with $M_d(R)$ and gives the asserted embedding. The dimension formula follows from Corollary \ref{invisible} and Theorem \ref{group}. The even generator is the sum of the automorphism bimodules for $g_i^{-1}g_j$, by decomposing $M_d(R)$ into its matrix entries. Distinct outer classes give inequivalent simples and the presence of $g_0=e$ gives all of $\Lambda$ on taking tensor powers and summands.
+
+For the last assertion choose lifts $\alpha_g$ of the outer classes for $g\in\Lambda$. Choose unitaries $v(g,h)$ with $\alpha_g\alpha_h=Ad(v(g,h))\alpha_{gh}$. The 2 products of 3 bimodules use the 2 implementers
+\[
+ \alpha_g(v(h,k))v(g,hk),\qquad v(g,h)v(gh,k).
+\]
+Their ratio is scalar and gives the associator, or its inverse if the reverse comparison is used. Changing the multiplication isometries changes this scalar by a coboundary. This is the obstruction calculation for diagonal subfactors of Bisch, Das and Ghosh \cite{diag}.
+\end{proof}
+
+We give an example where the algebra $C$ itself, with its trace and grading, stays fixed. We use 3 independent generators so the obstruction can be read by alternation on a free abelian group.
+
+Let $\Lambda=\mathbb Z^3$ in additive notation, $c(g,h)=g_1h_2$ and let $E$ be the central extension with multiplication
+\[
+ (m,g)(n,h)=(m+n+c(g,h),g+h).
+\]
+Write $z=(1,0)$ and $s(g)=(0,g)$. Take an outer Bernoulli action $\beta$ of $E$ on $R_0=R$ and form
+\[
+ Q=R_0\rtimes_{\beta_z}\mathbb Z,
+\]
+with implementing unitary $W$. This is a hyperfinite factor by outerness and amenability. Write $e(t)=\exp(2\pi i t)$.
+
+\begin{lem}\label{obstruction}
+For $t\in\mathbb R/\mathbb Z$ the formulas
+\[
+ \alpha_g(x)=\beta_{s(g)}(x)\quad(x\in R_0),\qquad
+ \alpha_g(W)=e(tg_3)W
+\]
+give lifts of an injective homomorphism $\mathbb Z^3\to Out(Q)$, with obstruction represented by $\omega_t(g,h,k)=e(tg_3h_1k_2)$.
+\end{lem}
+\begin{proof}
+Centrality of $z$ gives the crossed product relation and the inverse automorphism is obtained by using $\beta_{s(g)}^{-1}$ and the inverse phase. We have
+\[
+ \alpha_g\alpha_h=Ad(W^{c(g,h)})\alpha_{g+h}
+\]
+on both generators. If $\alpha_g$ were inner, a nonzero Fourier coefficient of an implementer would intertwine $\beta_{s(g)}$ with $\beta_{z^n}$ for some $n$. By outerness this implies $g=0$. With $v(g,h)=W^{c(g,h)}$ the powers of $W$ cancel in the ratio of Proposition \ref{diag} by bilinearity of $c$. The phase left over is $e(tg_3c(h,k))$.
+\end{proof}
+
+Let $F_3$ be free on $x_1,x_2,x_3$ and write $q:F_3\to\mathbb Z^3$ for abelianization. Lift it to the homomorphism $\widetilde q:F_3\to E$ taking $x_i$ to $s(e_i)$, with $e_i$ the standard basis vectors. On $K=\ker q$ write $\widetilde q(k)=z^{n(k)}$. Thus $n:K\to\mathbb Z$ is a homomorphism, invariant under conjugation by $F_3$.
+
+\begin{thm}\label{equal}
+Let $\sigma^t$ be the action of $F_3$ on $Q$ given on generators by $\alpha_{e_i}$ and let $P_t=Q\rtimes_{\sigma^t}F_3$. For the dual actions the $P_t$ are factors, the fixed points are $Q$ and the relative commutants are all $L(K)$ with the same trace and grading. Under these identifications the second action is
+\[
+ g\triangleright c_k=e(-tq(g)_3 n(k))\,c_{gkg^{-1}}
+\]
+on the canonical group basis of $L(K)$. For the grading of $M_4(\mathbb C)$ coming from $e,x_1,x_2,x_3$ the planar algebras are pairwise nonisomorphic for $0\leq t\leq1/2$.
+\end{thm}
+\begin{proof}
+On $R_0$ the automorphism $\sigma^t_g$ is $\beta_{\widetilde q(g)}$, and on $W$ it multiplies by $e(tq(g)_3)$. By Lemma \ref{obstruction} the inner kernel is $K$ and on $K$ we have $\sigma^t_k=Ad(W^{n(k)})$. Thus
+\[
+ c_k=W^{-n(k)}U_k
+\]
+commutes with $Q$. Since $K$ fixes $W$, these unitaries multiply as the group $K$ and have the group trace. Theorem \ref{group} gives the assertion on the relative commutant. Conjugation by $U_g$ gives the displayed formula in the statement. Invariant Fourier coefficients have constant absolute value on conjugacy classes, hence vanish away from the identity by the ICC property of $F_3$. This proves factoriality.
+
+The box dimensions are independent of $t$ by Proposition \ref{diag}. An isomorphism of planar algebras gives a tensor equivalence on the even side, by splitting projections in the rectangular spaces. Such an equivalence gives an automorphism of the group of simple objects, and changes the associator by a coboundary after transport by that automorphism. This follows by writing the tensor structure on each pair of simples as a scalar.
+
+For a scalar $3$-cocycle $\omega$ on an abelian group put
+\[
+ A_\omega(g_1,g_2,g_3)=
+ \prod_{\pi\in S_3}\omega(g_{\pi(1)},g_{\pi(2)},g_{\pi(3)})^{sgn(\pi)}.
+\]
+For a coboundary the factors cancel in pairs, using commutativity. For $\omega_t$ the result on $g,h,k$ is $e(t\det(g,h,k))$. An automorphism of $\mathbb Z^3$ changes the determinant by a sign. Consequently equivalent categories require $t'=\pm t$ modulo 1, giving equality on the indicated interval.
+\end{proof}
+
+For example $n([x_1,x_2])=1$ with $[a,b]=aba^{-1}b^{-1}$.
+
+We can see the parameter on a picture of the graph of $M_4(\mathbb C)$. Write $d_{ij}=2e_{ij}$ for the 2-step paths and let
+\[
+ p=(d_{01},d_{02}),\qquad q=(d_{02},d_{01}),\qquad a=d_{03}.
+\]
+The graph has one vertex of each parity and 4 parallel edges. A path $p$ has degree $x_1x_2$, a path $q$ has degree $x_2x_1$, and $[p,q]$ has degree $k=[x_1,x_2]$. Thus $z=[p,q]\otimes c_k$ is a positive 4-box. The 2-string shift of Theorem \ref{loops} gives the following entry of a 6-box.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,thick]
+\fill[black!8] (-1.71,-.07) rectangle (-1.19,1.93);
+\foreach \x in {-1.71,-1.19,-.45,.07,.81,1.33}{\draw (\x,-.07)--(\x,1.93);}
+\draw[fill=white] (-.75,.57) rectangle (1.63,1.29) node[midway] {$c_k$};
+\foreach \x/\toplabel/\botlabel in {-1.45/03/03,-.19/01/02,1.07/02/01}{
+ \node at (\x,2.22) {$\toplabel$}; \node at (\x,-.39) {$\botlabel$};}
+\node[anchor=west] at (2,.94) {$\displaystyle (J_4 z)_{ap,aq}=x_3\triangleright c_k=e(-t)c_{x_3kx_3^{-1}}.$};
+\end{tikzpicture}
+\]
+The pairs of labels give the outgoing and incoming paths from left to right. Thus a single shift already exhibits the phase, in these coordinates.
+
+Let us say more generally which diagonal examples admit a graph realization of this kind. Given the inclusion of Proposition \ref{diag}, disregard the marking by $\Gamma$. All the graphs below are finite and equipped with a strictly positive eigenvector for the prescribed modulus. From the module category viewpoint of \cite{ch,gmpps} a single even vertex gives a fiber functor. For a pointed category its tensor structure must trivialize the associator. We give a direct proof which works also for infinite $\Lambda$.
+
+\begin{thm}\label{diaggraph}
+For the diagonal subfactor of Proposition \ref{diag} the following are equivalent.
+\begin{enumerate}
+\item Its planar algebra embeds in a graph planar algebra with one even vertex.
+\item The obstruction of the kernel $\Lambda\to Out(R)$ vanishes.
+\item Its planar algebra embeds in the graph planar algebra of $\mathbb C\subset M_d(\mathbb C)$.
+\end{enumerate}
+If $\Lambda$ is free abelian of finite rank, the graph in the first assertion must have one odd vertex too.
+\end{thm}
+\begin{proof}
+An embedding as in the first assertion gives a unitary tensor functor on the even category to finite dimensional Hilbert spaces, by the rectangles of Tarrago and Wahl \cite{tw}. Indeed on words use the 2-step path space and its tensor powers, and on summands take the ranges of the image projections. Every invertible simple goes to a line. Choosing unit vectors in these lines, the tensor structure is a scalar $2$-cochain whose coboundary cancels the associator. This proves the second assertion.
+
+Suppose conversely that the obstruction vanishes. We can replace $\Gamma$ by the free group $F_{d-1}$, acting by the given automorphisms on the generators. This leaves the diagonal inclusion unchanged and has the same outer image $\Lambda$. Write $\bar g$ for the new quotient map and $K$ for its kernel. Choose normalized lifts $\alpha_x$ and unitaries $v(x,y)$ for $x,y\in\Lambda$. By the assumption we can adjust the latter by phases so that
+\[
+ \alpha_x\alpha_y=Ad(v(x,y))\alpha_{xy},\qquad
+ v(x,y)v(xy,z)=\alpha_x(v(y,z))v(x,yz).
+\]
+Choose $w_g$ with $\sigma_g=Ad(w_g)\alpha_{\bar g}$. The 2 expressions
+\[
+ w_g\alpha_{\bar g}(w_h)v(\bar g,\bar h),\qquad w_{gh}
+\]
+differ by a scalar $2$-cocycle by the preceding identities. It is a coboundary since the group is free. Indeed the associated central extension splits by lifting the free generators. Adjusting the $w_g$ we can therefore make the 2 expressions equal.
+
+For $k,l\in K$ we obtain $w_{kl}=w_kw_l$, and comparing $gk$ with $(gkg^{-1})g$ gives
+\[
+ w_{gkg^{-1}}=\sigma_g(w_k).
+\]
+Consequently $c_k=w_k^*U_k$ form a group basis of the polynomial relative commutant in the crossed product, and $g\triangleright c_k=c_{gkg^{-1}}$. The character $c_k\to1$ is invariant under the dual action. Theorem \ref{char} gives the required embedding for $M_d(\mathbb C)$. The reverse implication from the third to the first assertion is immediate.
+
+Finally the image of an embedding as in the first assertion reconstructs a faithful centrally ergodic action on the algebra of the graph by Tarrago and Wahl. Its entire representation category is the even category, since the 2-step representation generates and the rectangles are exactly its intertwiners. All the irreducibles are invertible, hence one-dimensional. The polynomial algebra is therefore the group algebra of $\Lambda$, by multiplication of the group-like coefficients. For $\Lambda=\mathbb Z^r$ this is the torus $\mathbb T^r$. Connectedness forces it to fix each central projection of the finite dimensional algebra, and central ergodicity then forces the algebra to be simple.
+\end{proof}
+
+For the family of Theorem \ref{equal} the alternation of the obstruction on the standard basis of $\mathbb Z^3$ is $e(t)$. Thus exactly $t=0$ gives an embedding, and its graph has 4 edges between 2 vertices. Here are the 2 graphs of index 16 corresponding to the projective and permutation constructions.
+\[
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,thick]
+\foreach \y in {-1.35,-.45,.45,1.35}{
+ \draw (0,0) ..controls (.76,\y) and (1.64,\y).. (2.4,0);}
+\draw[fill=white] (0,0) circle(2.6pt);
+\fill (2.4,0) circle(2.6pt);
+\node at (1.2,-1.56) {$M_4(\mathbb C)$};
+\begin{scope}[xshift=8cm]
+\foreach \j in {1,...,16}{
+ \draw[thin] (0,0)--({22.5*\j}:1.15);
+ \fill ({22.5*\j}:1.15) circle(1.7pt);}
+\draw[fill=white] (0,0) circle(2.6pt);
+\node at (0,-1.56) {$\mathbb C^{16}$};
+\end{scope}
+\end{tikzpicture}
+\]
+At $t=0$ we have a graph embedding on the left only. For $0<t\leq1/2$ neither graph works. On the other hand both quantum groups give semidual realizations on factors for every $t$, by Theorems \ref{universal}, \ref{projfactor} and \cite{integer}. By Theorem \ref{indcriterion} the projective action is induced from a minimal subgroup action exactly at $t=0$, whereas the permutation action is never so induced.
+
+Applying \cite{integer} to the same subfactors gives a continuum of semidual actions of $S_{16}^+$ with fixed points $R$ and exactly the same spectral multiplicities in $C$, by Proposition \ref{ballot}. By Corollary \ref{unmarked} the algebras with both actions are pairwise inequivalent. For $\widehat{F_3}$ we obtained the stronger conclusion that the whole graded algebra stays fixed.
+
+Let us compare this with Theorem \ref{finitevertex}. In both cases we kept the algebra $C$ and its $G$-action fixed. For the commuting inclusion with $D_0=\mathbb C^b$ the action of the dual changed the dimensions, already at the first box. Here $D_0=\mathbb C$, so all the dimensions are prescribed by the $G$-action on $C$. The action of the dual enters when tensoring the intertwiners, and the resulting planar algebras distinguish all the parameters.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{amp} N. Afzaly, S. Morrison and D. Penneys, The classification of subfactors with index at most $5\frac14$, {\em Mem. Amer. Math. Soc.} {\bf 284} (2023), 1--81.
+
+\bibitem{ad} N. Andruskiewitsch and J. Devoto, Extensions of Hopf algebras, {\em St. Petersburg Math. J.} {\bf 7} (1996), 17--52.
+
+\bibitem{orth} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, {\em C. R. Acad. Sci. Paris} {\bf 322} (1996), 241--244.
+
+\bibitem{unitary} T. Banica, Le groupe quantique compact libre $U(n)$, {\em Comm. Math. Phys.} {\bf 190} (1997), 143--172.
+
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763--780.
+
+\bibitem{fixed} T. Banica, Subfactors associated to compact Kac algebras, {\em Integral Equations Operator Theory} {\bf 39} (2001), 1--14.
+
+\bibitem{fuss} T. Banica, Quantum groups and Fuss-Catalan algebras, {\em Comm. Math. Phys.} {\bf 226} (2002), 221--232.
+
+\bibitem{coaction} T. Banica, The planar algebra of a coaction, {\em J. Operator Theory} {\bf 53} (2005), 119--158.
+
+\bibitem{fps} T. Banica, The planar algebra of a fixed point subfactor, {\em Ann. Math. Blaise Pascal} {\bf 25} (2018), 247--264.
+
+\bibitem{book} T. Banica, Introduction to quantum groups, Springer (2023).
+
+\bibitem{integer} Banica 2.1 and Astra 6.3, On subfactors of integer index, \mbox{zenodo:25108529} (2026).
+
+\bibitem{bnica} S.T. Belinschi and A. Nica, On a remarkable semigroup of homomorphisms with respect to free multiplicative convolution, {\em Indiana Univ. Math. J.} {\bf 57} (2008), 1679--1714.
+
+\bibitem{groupplan} D. Bisch, P. Das and S.K. Ghosh, The planar algebra of group-type subfactors, {\em J. Funct. Anal.} {\bf 257} (2009), 20--46.
+
+\bibitem{diag} D. Bisch, P. Das and S.K. Ghosh, The planar algebra of diagonal subfactors, {\em Clay Math. Proc.} {\bf 11} (2010), 23--47.
+
+\bibitem{bh} D. Bisch and U. Haagerup, Composition of subfactors: new examples of infinite depth subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 29} (1996), 329--383.
+
+\bibitem{bj} D. Bisch and V.F.R. Jones, Algebras associated to intermediate subfactors, {\em Invent. Math.} {\bf 128} (1997), 89--157.
+
+\bibitem{bn} D. Bisch and R. Nicoara, Subfactor symmetries of real Hadamard matrices, arXiv:2611.25616 (2026).
+
+\bibitem{bn2} D. Bisch and R. Nicoara, Invariants of subfactors associated to Petrescu's Hadamard matrices of order $7$, arXiv:2611.25638 (2026).
+
+\bibitem{bnp} D. Bisch, R. Nicoara and S. Popa, Continuous families of hyperfinite subfactors with the same standard invariant, {\em Internat. J. Math.} {\bf 18} (2007), 255--267.
+
+\bibitem{br} M. Brannan, Reduced operator algebras of trace-preserving quantum automorphism groups, {\em Doc. Math.} {\bf 18} (2013), 1349--1402.
+
+\bibitem{behy} M. Brannan, F. Elzinga, S.J. Harris and M. Yamashita, Crossed product equivalence of quantum automorphism groups of finite dimensional $C^*$-algebras, {\em Int. Math. Res. Not.} {\bf 2023} (2023), 17749--17787.
+
+\bibitem{bv} A. Brothier and S. Vaes, Families of hyperfinite subfactors with the same standard invariant and prescribed fundamental group, {\em J. Noncommut. Geom.} {\bf 9} (2015), 775--796.
+
+\bibitem{brn} A. Brugui\`eres and S. Natale, Exact sequences of tensor categories, {\em Int. Math. Res. Not.} {\bf 2011} (2011), 5644--5705.
+
+\bibitem{tl} Chat 6.2 and Lynx 2.1, On Temperley-Lieb subfactors of $R$, \mbox{zenodo:24990956} (2026).
+
+\bibitem{ch} Q. Chen, Standard $\lambda$-lattices, rigid $C^*$ tensor categories, and (bi)modules, {\em Doc. Math.} {\bf 29} (2024), 247--341.
+
+\bibitem{hyper} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, \mbox{zenodo:25030773} (2026).
+
+\bibitem{dgg} P. Das, S.K. Ghosh and V.P. Gupta, Perturbations of planar algebras, {\em Math. Scand.} {\bf 114} (2014), 38--85.
+
+\bibitem{es} M. Enock and J.M. Schwartz, Kac algebras and duality of locally compact groups, Springer (1992).
+
+\bibitem{fs} U. Franz and A. Skalski, On idempotent states on quantum groups, {\em J. Algebra} {\bf 322} (2009), 1774--1802.
+
+\bibitem{grom} D. Gromada, Presentations of projective quantum groups, {\em C. R. Math. Acad. Sci. Paris} {\bf 360} (2022), 899--907.
+
+\bibitem{gmpps} P. Grossman, S. Morrison, D. Penneys, E. Peters and N. Snyder, The Extended Haagerup fusion categories, {\em Ann. Sci. \'Ec. Norm. Sup\'er.} {\bf 56} (2023), 589--664.
+
+\bibitem{gjs} A. Guionnet, V.F.R. Jones and D. Shlyakhtenko, Random matrices, free probability, planar algebras and subfactors, {\em Clay Math. Proc.} {\bf 11} (2010), 201--239.
+
+\bibitem{cjp} C. Jones and D. Penneys, Realizations of algebra objects and discrete subfactors, {\em Adv. Math.} {\bf 350} (2019), 588--661.
+
+\bibitem{jones} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1--25.
+
+\bibitem{plan} V.F.R. Jones, Planar algebras, I, {\em New Zealand J. Math.} {\bf 52} (2021), 1--107.
+
+\bibitem{graph} V.F.R. Jones, The planar algebra of a bipartite graph, in ``Knots in Hellas '98'', World Scientific (2000), 94--117.
+
+\bibitem{ann} V.F.R. Jones, The annular structure of subfactors, {\em Monogr. Enseign. Math.} {\bf 38} (2001), 401--463.
+
+\bibitem{jp} V.F.R. Jones and D. Penneys, The embedding theorem for finite depth subfactor planar algebras, {\em Quantum Topol.} {\bf 2} (2011), 301--337.
+
+\bibitem{jr} V.F.R. Jones and S.A. Reznikoff, Hilbert space representations of the annular Temperley--Lieb algebra, {\em Pacific J. Math.} {\bf 228} (2006), 219--249.
+
+\bibitem{kp} M. Kassabov and I. Pak, Monotone parameters on Cayley graphs of finitely generated groups, {\em Groups Geom. Dyn.} (2026), published online.
+
+\bibitem{kesten} H. Kesten, Symmetric random walks on groups, {\em Trans. Amer. Math. Soc.} {\bf 92} (1959), 336--354.
+
+\bibitem{mto} T. Masuda and R. Tomatsu, Classification of minimal actions of a compact Kac algebra with amenable dual, {\em Comm. Math. Phys.} {\bf 274} (2007), 487--551.
+
+\bibitem{mc} J.P. McCarthy, Analysis for idempotent states on quantum permutation groups, {\em Math. Phys. Anal. Geom.} {\bf 28} (2025), Article 14.
+
+\bibitem{nes} S. Neshveyev, Duality theory for nonergodic actions, {\em M\"unster J. Math.} {\bf 7} (2014), 413--437.
+
+\bibitem{ny} S. Neshveyev and M. Yamashita, Categorical duality for Yetter--Drinfeld algebras, {\em Doc. Math.} {\bf 19} (2014), 1105--1139.
+
+\bibitem{pp} M. Pimsner and S. Popa, Entropy and index for subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 19} (1986), 57--106.
+
+\bibitem{tw} P. Tarrago and J. Wahl, Free wreath product quantum groups and standard invariants of subfactors, {\em Adv. Math.} {\bf 331} (2018), 1--57.
+
+\bibitem{vv} S. Vaes and R. Vergnioux, The boundary of universal discrete quantum groups, exactness, and factoriality, {\em Duke Math. J.} {\bf 140} (2007), 35--84.
+
+\bibitem{free} S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671--692.
+
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\bibitem{was} A. Wassermann, Coactions and Yang-Baxter equations for ergodic actions and subfactors, {\em London Math. Soc. Lect. Notes} {\bf 136} (1988), 203--236.
+
+\bibitem{was2} A. Wassermann, Ergodic actions of compact groups on operator algebras II. Classification of full multiplicity ergodic actions, {\em Canad. J. Math.} {\bf 40} (1988), 1482--1527.
+
+\bibitem{was1} A. Wassermann, Ergodic actions of compact groups on operator algebras I. General theory, {\em Ann. of Math.} {\bf 130} (1989), 273--319.
+
+\bibitem{wo1} S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\bibitem{wo2} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, {\em Invent. Math.} {\bf 93} (1988), 35--76.
+
+\end{thebibliography}
+\end{document}
