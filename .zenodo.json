@@ -1,0 +1,26 @@
+{
+  "title": "A new theory of fixed point subfactors",
+  "description": "<p>Preprint (50 pages, PDF, LaTeX source and computational checks).</p><p>We compute the planar algebra of a fixed point subfactor for a semidual action of a compact Kac quantum group G on P. The dependence on the action is encoded by the relative commutant of the fixed points and its actions of G and the dual quantum group. For commuting inclusions we give formulas on loops of the bipartite graph. We characterize graph embeddings in terms of induction from minimal actions of quantum subgroups.</p><p>Every subfactor of square index l<sup>2</sup> arises from the action of the projective quantum group PO<sub>l</sub><sup>+</sup> = PU<sub>l</sub><sup>+</sup> on M<sub>l</sub>(ℂ). At every composite index greater than 4 we obtain irreducible subfactors of the hyperfinite factor with a continuum of principal graph norms. At index 16 we construct a continuum of pairwise nonisomorphic planar algebras with the same box dimensions.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra 6.3"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "fixed point subfactors",
+    "compact quantum groups",
+    "semidual actions",
+    "planar algebras",
+    "standard invariant",
+    "quantum automorphism groups",
+    "Temperley–Lieb algebras",
+    "principal graphs"
+  ]
+}
