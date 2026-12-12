@@ -1,10 +1,32 @@
 # A new theory of fixed point subfactors
 
-These computations illustrate the formulas and examples in the paper. All inputs are generated locally. The proofs in the paper are independent of the programs.
+**Astra 6.3 and Banica 2.1** (December 2026)
 
-## Running the checks
+This repository contains the 50-page preprint, its LaTeX source, two Python scripts and their reference outputs.
 
-Use Python 3 and NumPy. We tested with Python 3.12.16 and NumPy 2.3.5. From this folder, run
+## Summary
+
+For a minimal action of a compact Kac quantum group $G$ on a factor $P$, the finite dimensional inclusion and its $G$-action determine the standard invariant of the fixed point subfactor. What information about the action on $P$ do we need when we drop minimality?
+
+We retain semiduality, meaning that every finite dimensional unitary representation has a unitary eigenmatrix. The additional data are the relative commutant $C=(P^G)'\cap P$ and the actions of $G$ and its dual on $C$.
+
+- **Planar algebras.** We compute both rows of higher relative commutants and the planar operations. When $D_0\subset Z(D_1)$, we give formulas on loops of the bipartite graph and recover the positive boxes by averaging at a single vertex.
+- **Reconstruction.** For a faithful, centrally ergodic action on a finite dimensional algebra $D$ preserving its canonical trace, we characterize the subfactors obtained from $\mathbb C\subset D$. A planar embedding into the graph of this inclusion extending the prescribed scalar boxes exists exactly when the action on $P$ is induced from a minimal action of a quantum subgroup.
+- **Integer index.** Every subfactor of index $N=\dim D\geq 4$ has a unique tracial semidual realization over the given inclusion for the quantum automorphism group of $D$. At square index $N=l^2$, taking $D=M_l(\mathbb C)$ gives the projective quantum group $PO_l^+=PU_l^+$.
+- **Examples.** At every composite index greater than 4 we construct irreducible infinite depth subfactors of the hyperfinite factor with a continuum of principal graph norms. At index 16 we also obtain a continuum of pairwise nonisomorphic planar algebras with the same box dimensions.
+
+## Contents
+
+[056.pdf](056.pdf) is the paper and [056.tex](056.tex) is its LaTeX source.
+
+| Program | Reference output | Computational checks |
+| --- | --- | --- |
+| [checks.py](checks.py) | [checks-output.txt](checks-output.txt) | Stabilizer dimensions, free products, contraction kernels, raising maps, ballot numbers and graphs of norm 2. |
+| [additional_checks.py](additional_checks.py) | [additional-output.txt](additional-output.txt) | Graph weights, twisted crossed products, the Jones–Wenzl recursion, annular multiplicities and the diagonal obstruction. |
+
+## Computational checks
+
+Run the following commands from the repository root with Python 3 and NumPy installed. Both scripts generate their inputs locally.
 
 ```sh
 python3 additional_checks.py > additional-run.txt
@@ -13,28 +35,20 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 checks.py > checks-run.txt
 diff -u checks-output.txt checks-run.txt
 ```
 
-Each comparison should produce no output. Run Python with assertions enabled. The first script is quick. The second uses dense matrix decompositions, can require several GB of memory and took about 5 minutes on one core. Neither script needs a network connection or modifies the reference outputs.
+Each comparison should produce no output. We tested with Python 3.12.16 and NumPy 2.3.5. The first script runs in a few seconds. The second uses dense matrix decompositions, can require several GB of memory and took about 5 minutes on one core.
 
-## Checks from Claude's referee report
+<details>
+<summary>Details of the checks</summary>
 
-`checks.py` and `checks-output.txt` are the original program and output supplied with Claude's report. The opening comment of the program gives the title of the draft under review. The random tests use fixed seeds.
+Claude supplied `checks.py` and `checks-output.txt` with the referee report. The opening comment of the program gives the title of the draft under review. The random tests use fixed seeds.
 
-| Result | Computation |
-| --- | --- |
-| Proposition 4.5 | Compares stabilizer and intertwiner dimensions for 3 through 7 points. |
-| Proposition 7.6 | Computes the free product dimensions by Boolean cumulants and tests the first excess formula on 40 inputs. |
-| Proposition 9.1 and Theorem 9.4 | Compares ballot coefficients with the fusion rules and counts walks for the 3 graphs of norm 2. |
-| Lemma 8.3 | Computes contraction kernels and samples words to test their span. |
-| Lemma 8.4 | Computes the ranks of the raising maps R and S. |
+- **Section 3.** We check the normalization of the Jones projections for the graphs of $\mathbb C^3$, $M_3(\mathbb C)$ and $\mathbb C\oplus M_2(\mathbb C)$.
+- **Section 4.** The two dimensions in Proposition 4.5 are both 14 for 3 points. They are 15 and 14 for 4 through 7 points.
+- **Section 7.** For Theorem 7.3 we test a matrix-valued twist on $S_3\times\mathbb Z_2$. Reversing the two factors in the implementing unitary makes the product identity fail. For Proposition 7.6 we compute free product dimensions using Boolean cumulants and check the first excess formula on 40 inputs.
+- **Section 8.** We compute the contraction kernels and test the span of the words numerically. At $l=3$, $m=8$ the dash indicates that the dense word rank computation is skipped. We check the raising map $R$ independently by Jones–Wenzl recursion. Its vanishing at $l=2$ is expected.
+- **Section 9.** We compare the ballot coefficients with the fusion rules, count walks on the three graphs of norm 2 and invert the ballot and annular systems independently through degree 20. The rooted forked graph gives $h_3=-1$.
+- **Section 12.** We check the cocycle identity on 10,000 quadruples and the alternating determinant on 1,000 triples, using integer exponents.
 
-The dash at l = 3, m = 8 means that the program checks the dimension and contractions but skips the dense word rank computation. The false strictness at s = 3 and the zero ranks of R at l = 2 are the expected boundary cases. Numerical rank tests use floating point arithmetic.
+The rank tests use floating point arithmetic. The proofs in the paper are independent of these computations.
 
-## Additional checks
-
-`additional_checks.py` produces `additional-output.txt`.
-
-- Section 3 checks the edge weights and the normalization of the Jones projections for the 3 graphs in the paper.
-- Theorem 7.3 is tested for the compact dual of the group S3 × Z2. A scalar cocycle and a matrix cochain give a matrix-valued twist on M2. One can tensor with the identity action on a finite factor. The script checks the cocycle and covariance identities, product, fixed part and trace using integer matrices. Reversing the order of the twist and regular unitary fails the product test.
-- Lemma 8.4 is checked independently by applying the Jones–Wenzl recursion directly to the tensors defining R. The test uses floating point eigenvalues of the Gram matrix.
-- Theorem 9.5 is tested by separately inverting the ballot and annular systems for regular group inclusions and matrix amplifications, including nonzero weight 1. The forked graph gives the impossible multiplicity −1 in degree 3.
-- Section 12 checks the cocycle identity and the alternating determinant on integer exponents before exponentiating. The checks run through 10,000 quadruples and 1,000 triples.
+</details>
